@@ -14,7 +14,7 @@ type Props = {
 };
 
 /**
- * Card shell shared by Volume, How it works and Capabilities: fades up in a stagger the first
+ * Card shell shared by Volume and Capabilities: fades up in a stagger the first
  * time it scrolls into view. With reduce motion it's shown immediately. Passes `inView` to its
  * children so they can start their own animation (counting, typing) at the same moment.
  */

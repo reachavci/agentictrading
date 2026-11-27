@@ -1,8 +1,8 @@
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
+import Flow from "@/components/Flow";
 import EssayTeaser from "@/components/EssayTeaser";
 import Volume from "@/components/Volume";
-import HowItWorks from "@/components/HowItWorks";
 import Capabilities from "@/components/Capabilities";
 import Security from "@/components/Security";
 import Solutions from "@/components/Solutions";
@@ -17,9 +17,9 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
+        <Flow />
         <EssayTeaser />
         <Volume />
-        <HowItWorks />
         <Capabilities />
         <Security />
         <Solutions />

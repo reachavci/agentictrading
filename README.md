@@ -22,7 +22,7 @@ prerendered as static HTML at build time, so it's fast and cheap to host on Verc
 - **Essay teaser (under the hero):** edit `essayTeaser` (heading, paragraph and the "Read more" link to `/why-agentic-trading`).
 - **Essay page:** edit `content/why-agentic-trading.ts`. The body is a list of blocks: paragraphs (`"p"`) and bulleted lists (`"list"`).
 - **Volume:** edit `volume` (`stat`, `prompt`, `text` per card). Numbers of 10 or more in a `stat` count up on scroll.
-- **How it works:** edit `howItWorks` (`text` = intro on the right; each step has a `label`, `chip` and `text`; `chipTone: "approved"` shows the chip in green).
+- **Flow strip (under the hero):** edit `flow.steps` (`label` and example `chip` per card; `chipTone: "approved"` shows the example as a green status chip). A blue dot walks from card to card when the strip is on screen.
 - **Menu links:** edit `header.nav` (top menu) and `footer.nav` (footer). They point to homepage sections as `/#section`, so they work from every page.
 - **FAQ:** edit `faq.items` (`q` = question, `a` = answer).
 - **Solutions (homepage cards):** edit `solutions.items` (`label`, `headline`, `number` with `value`/`suffix`/`label`, `text`, and `href` to its page). The number counts up on scroll; the whole card links to the page.
@@ -31,7 +31,7 @@ prerendered as static HTML at build time, so it's fast and cheap to host on Verc
 - **Demo form:** edit `demo` (heading, field labels, button and confirmation text).
 - **Security:** edit `security` (`intro` is the short line under the heading). The `featured` block is the animated flow card (`flow` steps, `note` line, and the animation text: `example`, `awaiting`, `approved`, `result`). Each of the six `items` has a `visual` (from the list in the comment); the text inside those small animations is in `security.visuals`.
 - **Chat examples:** edit `chatExamples`. Each one has a `prompt` and either 3 `plan` rows (shown for approval) or an `answer` card (`title`, 3 `rows`, `note`) for read-only questions. You can add or remove examples, and the counter adjusts.
-- **"Try it" in the hero:** edit `tryDemo`: the `Try:` label, the four `samples` (same format as chat examples), the `Approve` button, the saved line, the reply to free text and `resumeAfterMs` (how long without interaction before the automatic loop restarts; 15000 = 15 seconds).
+- **"Try it" in the hero:** edit `tryDemo`: the `Try:` label, the four `samples` (same format as chat examples), the `Approve` button, the saved line, the reply to free text and `resumeAfterMs` (how long without interaction before the automatic loop restarts; 25000 = 25 seconds).
 - **Capabilities:** edit `capabilities` (`text` = intro on the right) and `capabilities.items` (`title`, example `prompt`, `text`, `status` line and `statusTone`: `"active"`, `"awaiting"` or `"answered"`).
 
 Keep the quotes and commas as they are. If the site fails to build after an edit, a missing quote or comma is the usual cause.
@@ -80,8 +80,8 @@ components/
   solutions/InTheirWords.tsx  Prompt bubbles with "Plan approved ✓" chips
   solutions/NumberBand.tsx  Large counting number + explanation
   Volume.tsx        "One sentence, months of orders" cards with counting numbers
-  HowItWorks.tsx    Four step cards (same card style as Volume)
-  FadeCard.tsx      Shared card shell: fade-up stagger on scroll (Volume, How it works, Capabilities)
+  Flow.tsx          Flow strip under the hero: five step cards with a travelling dot
+  FadeCard.tsx      Shared card shell: fade-up stagger on scroll (Volume, Capabilities)
   Capabilities.tsx  Five capability cards; prompts type out once on scroll
   Security.tsx      Featured flow card + six security cards
   SecurityFlow.tsx  Animated AI plans → User approves → Rules execute
@@ -96,7 +96,7 @@ components/
   agentic/DarkLog.tsx  Dark log-lines card in the closing section
   Demo.tsx          "See it in action" section
   DemoForm.tsx      Demo form (opens the visitor's email app for now)
-  ui.ts             Shared button styles and the card styles used by Volume, How it works and Capabilities
+  ui.ts             Shared button styles and the card styles used by Volume and Capabilities
   SectionHeader.tsx Eyebrow, heading and intro used by each section
   Reveal.tsx        Fade-up when a section scrolls into view
   ChatDemo.tsx      The animated chat (typing → plan → approval loop); in the hero also "Try:" chips, a real input and an Approve button
@@ -121,7 +121,7 @@ next.config.ts      Build settings + the X-Robots-Tag noindex header
 
 - **Design:** light theme, Geist and Geist Mono fonts, near-black text. Blue (#2563EB) is the brand accent: buttons, links, eyebrows, the rotating headline verb, active menu link and focus rings. Green, amber, red and grey are used only as status colours (green = active/approved/within limits, amber = awaiting, red = blocked/rejected, grey = paused). All colours are in `tailwind.config.ts`.
 - **Animations:** the security animations start when they scroll into view, loop gently, and pause while off-screen.
-- **Reduced motion:** visitors who turn on "reduce motion" in their device settings see the first chat example already approved, the hero verb fixed on "trade", capability prompts already typed, every security animation in its finished state, and no scroll fade-ins.
+- **Reduced motion:** visitors who turn on "reduce motion" in their device settings see the first chat example already approved, the hero verb fixed on "trade", capability prompts already typed, the flow strip with all five cards and no moving dot, every security animation in its finished state, and no scroll fade-ins.
 - **Demo form:** there's no backend yet. Submitting opens the visitor's email app with their details filled in, addressed to `DEMO_EMAIL`, then shows a confirmation. `TODO`s in `content/site.ts` and `components/DemoForm.tsx` mark where to plug in a real form service.
 - No analytics or tracking is included.
 

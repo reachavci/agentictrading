@@ -226,11 +226,12 @@ export default function ChatDemo({ interactive = false }: { interactive?: boolea
   const total = chatExamples.length;
   const card = s.card;
   const userTurn = s.mode === "user";
+  const size = interactive ? "lg" : "md"; // the hero version is a little larger
 
   const statusChip = (() => {
     if (card.kind === "answer" && s.status === "info") {
       return (
-        <span className="inline-flex items-center whitespace-nowrap rounded-pill bg-status-paused-bg px-2.5 py-1 text-xs font-medium leading-none text-status-paused-fg">
+        <span className={`inline-flex items-center whitespace-nowrap rounded-pill bg-status-paused-bg font-medium leading-none text-status-paused-fg ${interactive ? "px-3 py-1.5 text-[13px]" : "px-2.5 py-1 text-xs"}`}>
           {card.note}
         </span>
       );
@@ -238,9 +239,9 @@ export default function ChatDemo({ interactive = false }: { interactive?: boolea
     if (s.status === "awaiting") {
       return (
         <span className="flex flex-wrap items-center gap-2">
-          <StatusChip variant="awaiting" label={hero.statusAwaiting} />
+          <StatusChip variant="awaiting" label={hero.statusAwaiting} size={size} />
           {interactive && userTurn && (
-            <button type="button" onClick={onApprove} className={`${primaryButton} h-7 px-3 text-xs`}>
+            <button type="button" onClick={onApprove} className={`${primaryButton} h-8 px-3.5 text-[13px]`}>
               {tryDemo.approveLabel}
             </button>
           )}
@@ -250,12 +251,12 @@ export default function ChatDemo({ interactive = false }: { interactive?: boolea
     if (s.status === "saved") {
       return (
         <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
-          <StatusChip variant="approved" label={hero.statusApproved} />
+          <StatusChip variant="approved" label={hero.statusApproved} size={size} />
           <span className="text-xs text-ink-muted">{tryDemo.savedLine}</span>
         </span>
       );
     }
-    return <StatusChip variant="approved" label={hero.statusApproved} />;
+    return <StatusChip variant="approved" label={hero.statusApproved} size={size} />;
   })();
 
   const chatCard = (
@@ -276,7 +277,12 @@ export default function ChatDemo({ interactive = false }: { interactive?: boolea
       </div>
 
       {/* Messages, anchored to the bottom. Announced to screen readers when the visitor is driving. */}
-      <div className="mt-4 flex min-h-[300px] flex-col justify-end max-[359px]:min-h-[348px] sm:min-h-[284px]" aria-live={userTurn ? "polite" : undefined}>
+      <div
+        className={`mt-4 flex flex-col justify-end ${
+          interactive ? "min-h-[338px] max-[359px]:min-h-[394px] sm:min-h-[296px]" : "min-h-[300px] max-[359px]:min-h-[348px] sm:min-h-[284px]"
+        }`}
+        aria-live={userTurn ? "polite" : undefined}
+      >
         <AnimatePresence mode="wait" initial={false}>
           {s.sent && (
             <motion.div key={s.key} className="flex flex-col gap-3" exit={{ opacity: 0, transition: { duration: 0.25 } }}>
@@ -305,6 +311,7 @@ export default function ChatDemo({ interactive = false }: { interactive?: boolea
                     <PlanCard
                       title={card.kind === "plan" ? hero.planTitle : card.title}
                       rows={card.rows}
+                      size={size}
                       renderRow={(row, i, content) => (
                         <motion.div
                           key={row.label}

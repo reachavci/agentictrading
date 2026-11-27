@@ -15,14 +15,16 @@ type Props = {
   /** Overrides the default label (e.g. "Approved ✓"). */
   label?: string;
   className?: string;
+  /** "lg": slightly larger chip (hero chat card). */
+  size?: "md" | "lg";
 };
 
-export default function StatusChip({ variant, label, className = "" }: Props) {
+export default function StatusChip({ variant, label, className = "", size = "md" }: Props) {
   const text = label ?? (variant === "approved" ? "Approved" : statusLabels[variant]);
   const s = styles[variant];
   return (
     <span
-      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-pill py-1 pl-2 pr-2.5 text-xs font-medium leading-none ${s.chip} ${className}`}
+      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-pill font-medium leading-none ${size === "lg" ? "py-1.5 pl-2.5 pr-3 text-[13px]" : "py-1 pl-2 pr-2.5 text-xs"} ${s.chip} ${className}`}
     >
       {variant !== "approved" && <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${s.dot}`} />}
       {text}

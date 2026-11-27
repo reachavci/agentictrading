@@ -171,22 +171,17 @@ export const volume = {
   ],
 };
 
-// ── How it works ────────────────────────────────────────────────
-export const howItWorks = {
-  eyebrow: "How it works",
-  title: "From a sentence to a trade",
-  text: "Users say what they want. The agent turns it into a plan. Nothing runs until they approve it.",
-  // Cards in order. chipTone "approved" shows the chip in the green status style.
+// ── Flow strip (under the hero) ─────────────────────────────────
+// Five small step cards, left to right. chipTone "approved" shows the example as a green status chip.
+export const flow = {
+  ariaLabel: "From request to order", // for screen readers (the strip has no visible heading)
   steps: [
-    { label: "01 Say it", chip: "Buy $500 of Nvidia every Friday.", text: "Users type or speak in plain language." },
-    {
-      label: "02 Review",
-      chip: "Buy NVDA · $500 · every Friday · max $2,000/month",
-      text: "The agent shows asset, amount, trigger and limits. If anything is missing, it asks.",
-    },
-    { label: "03 Approve", chip: "Approved ✓", chipTone: "approved", text: "Your users approve every plan before it runs." },
-    { label: "04 Track", chip: "Friday 15:30 · Order sent", text: "Every action and check appears in a live feed." },
-  ] as { label: string; chip: string; chipTone?: "approved"; text: string }[],
+    { label: "User asks", chip: "Buy $200 of Nvidia every Friday" },
+    { label: "AI plans", chip: "Buy NVDA · $200 · every Friday" },
+    { label: "User approves", chip: "Approved ✓", chipTone: "approved" },
+    { label: "Rules check", chip: "Within limits ✓", chipTone: "approved" },
+    { label: "Order sent", chip: "Friday 15:30 · filled" },
+  ] as { label: string; chip: string; chipTone?: "approved" }[],
 };
 
 // ── Capabilities ────────────────────────────────────────────────
@@ -427,8 +422,8 @@ export const tryDemo = {
   inputLabel: "Message the agent", // for screen readers
   approveLabel: "Approve",
   savedLine: "Plan saved · runs within your limits",
-  freeTextReply: "This demo uses sample commands. Pick one above, or request a demo to try your own.",
-  resumeAfterMs: 15000, // automatic loop resumes after this long without interaction
+  freeTextReply: "This demo uses sample commands. Pick one below, or request a demo to try your own.",
+  resumeAfterMs: 25000, // automatic loop resumes after this long without interaction
   samples: [
     {
       prompt: "Buy $200 of Nvidia every Friday",
