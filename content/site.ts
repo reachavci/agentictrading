@@ -151,7 +151,7 @@ export const chatExamples: ChatExample[] = [
 // ── Essay teaser (under the hero) ──────────────────────────────
 export const essayTeaser = {
   title: "Your users plan more trades than they place",
-  text: "They mean to buy every month and forget. They plan to sell if a price drops and miss the moment. Agents turn that intent into orders, and into steadier volume for your platform.",
+  text: "They want to buy every month, sell if the price drops, or move into dollars if the lira slips. The plans get lost when it's time to act. Agents turn them into orders, and into steadier volume for your platform.",
   linkLabel: "Read more", // arrow is added automatically
   linkHref: "/why-agentic-trading",
 };
