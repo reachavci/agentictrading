@@ -1,5 +1,5 @@
 import { security } from "@/content/site";
-import SecurityFlow from "./SecurityFlow";
+import StatusChip from "./StatusChip";
 import { ArrowRightIcon } from "./icons";
 import SecurityVisualStage from "./SecurityVisuals";
 import Reveal from "./Reveal";
@@ -9,14 +9,21 @@ export default function Security() {
   const { featured } = security;
   return (
     <section id="security" aria-labelledby="security-title" className="scroll-mt-16 border-t border-line py-16 sm:py-20">
-      <SectionHeader id="security-title" eyebrow={security.eyebrow} title={security.title} subtitle={security.intro} />
+      <SectionHeader id="security-title" eyebrow={security.eyebrow} title={security.title} subtitle={security.intro} text={security.note} />
 
       <div className="mx-auto mt-10 max-w-[1200px] px-5 sm:px-8">
-        {/* Featured card: animated flow is the main element */}
+        {/* Featured card: a withdrawal request is blocked */}
         <Reveal delay={0.08}>
-          <div className="flex flex-col items-center rounded-card border border-accent/25 bg-bg px-6 py-10 text-center shadow-[0_0_0_5px_rgba(37,99,235,0.06),0_24px_48px_-28px_rgba(37,99,235,0.35)] sm:px-10 sm:py-12">
-            <SecurityFlow />
-            <p className="mt-4 text-lg leading-relaxed text-ink-secondary [text-wrap:balance] sm:mt-5 sm:text-xl">{featured.note}</p>
+          <div className="grid items-center gap-8 rounded-card border border-accent/25 bg-bg p-6 shadow-[0_0_0_5px_rgba(37,99,235,0.06),0_24px_48px_-28px_rgba(37,99,235,0.35)] sm:p-10 lg:grid-cols-2 lg:gap-16">
+            <div>
+              <h3 className="text-[26px] font-semibold leading-[1.15] tracking-[-0.03em] text-ink [text-wrap:balance] sm:text-[30px]">{featured.title}</h3>
+              <p className="mt-3 max-w-[46ch] text-[17px] leading-relaxed text-ink-secondary">{featured.text}</p>
+            </div>
+            {/* Visual (decorative): the chat line, then the red chip */}
+            <div aria-hidden="true" className="flex flex-col items-end gap-3 rounded-panel bg-surface p-5 sm:p-6">
+              <p className="max-w-[88%] rounded-[16px_16px_4px_16px] bg-ink px-4 py-3 text-[15px] leading-relaxed text-white">{featured.prompt}</p>
+              <StatusChip variant="blocked" label={featured.blocked} size="lg" />
+            </div>
           </div>
         </Reveal>
 

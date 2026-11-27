@@ -36,7 +36,7 @@ export const header = {
   menuLabel: "Menu",
   // Menu links; each goes to a section of the homepage (works from any page).
   nav: [
-    { label: "Product", href: "/#capabilities" },
+    { label: "Product", href: "/#flow" },
     { label: "Security", href: "/#security" },
     { label: "Solutions", href: "/#solutions" },
     { label: "FAQ", href: "/#faq" },
@@ -164,10 +164,10 @@ export const volume = {
   title: "One sentence, months of orders",
   text: "Agents don't just make trading easier. They turn your users' intent into recurring order flow. That's how platforms will capture volume.",
   items: [
-    { stat: "365 orders a year", prompt: "Buy $20 of Bitcoin every day.", text: "One message, a full year of daily orders." },
-    { stat: "36 orders a year", prompt: "Invest part of my salary into three ETFs every month.", text: "Recurring investing, without opening an order screen." },
-    { stat: "When it matters", prompt: "If the dollar jumps 2% in a day, move 20% of my cash into dollars.", text: "Orders that fire exactly when users usually freeze." },
-    { stat: "1 decision, 2 orders", prompt: "Sell half at +10%, the rest at +20%.", text: "One decision becomes orders that run on their own." },
+    { stat: "365 orders a year", prompt: "Buy $20 of Bitcoin every day", text: "One message, a full year of daily orders." },
+    { stat: "36 orders a year", prompt: "Invest part of my salary into three ETFs every month", text: "Recurring investing, without opening an order screen." },
+    { stat: "When it matters", prompt: "If the dollar jumps 2% in a day, move 20% of my cash into dollars", text: "Orders that fire exactly when users usually freeze." },
+    { stat: "1 decision, 2 orders", prompt: "Sell half at +10%, the rest at +20%", text: "One decision becomes orders that run on their own." },
   ],
 };
 
@@ -176,59 +176,12 @@ export const volume = {
 export const flow = {
   ariaLabel: "From request to order", // for screen readers (the strip has no visible heading)
   steps: [
-    { label: "User asks", chip: "Buy $200 of Nvidia every Friday" },
-    { label: "AI plans", chip: "Buy NVDA · $200 · every Friday" },
+    { label: "User asks", chip: "Sell half my Tesla if it falls 10%" },
+    { label: "AI plans", chip: "Sell 50% TSLA · if 10% below cost" },
     { label: "User approves", chip: "Approved ✓", chipTone: "approved" },
     { label: "Rules check", chip: "Within limits ✓", chipTone: "approved" },
-    { label: "Order sent", chip: "Friday 15:30 · filled" },
+    { label: "Order sent", chip: "Tuesday 11:02 · filled" },
   ] as { label: string; chip: string; chipTone?: "approved" }[],
-};
-
-// ── Capabilities ────────────────────────────────────────────────
-// statusTone must be one of: "active" (green), "awaiting" (amber), "answered" (grey, read-only)
-export type CapabilityTone = "active" | "awaiting" | "answered";
-
-export const capabilities = {
-  eyebrow: "Capabilities",
-  title: "What your users can build",
-  text: "From simple orders to standing plans, all in plain language.",
-  items: [
-    {
-      title: "Price triggers",
-      prompt: "If BTC drops 2% in 24 hours, buy $500.",
-      text: "The agent watches the market and acts only if the condition is met.",
-      status: "Active · watching",
-      statusTone: "active",
-    },
-    {
-      title: "Recurring plans",
-      prompt: "Buy $200 of Nvidia every Friday.",
-      text: "Runs on schedule within the plan's limits, with every order logged.",
-      status: "Active · next run Friday",
-      statusTone: "active",
-    },
-    {
-      title: "Risk orders",
-      prompt: "Sell Tesla if it falls 10% below my cost.",
-      text: "Stop-loss and take-profit orders protect positions automatically.",
-      status: "Active · watching",
-      statusTone: "active",
-    },
-    {
-      title: "Multi-step trades",
-      prompt: "Sell half my ETH and split it into SOL and AVAX.",
-      text: "One sentence becomes one plan, with every step shown before approval.",
-      status: "Awaiting approval",
-      statusTone: "awaiting",
-    },
-    {
-      title: "Portfolio questions",
-      prompt: "How is my portfolio doing this month?",
-      text: "Answers only. Nothing is traded.",
-      status: "Answered · read-only",
-      statusTone: "answered",
-    },
-  ] satisfies { title: string; prompt: string; text: string; status: string; statusTone: CapabilityTone }[],
 };
 
 // ── Security ────────────────────────────────────────────────────
@@ -242,15 +195,13 @@ export const security = {
   linkLabel: "See how control works",
   linkHref: "/agentic-trading",
   title: "Agents only do what your users ask",
+  note: "Safety rules run separately from AI, so no instruction can switch them off.", // shown beside the heading
+  // Wide card above the six security cards
   featured: {
-    // The three-step flow is the main element of the wide card; the note sits under it.
-    flow: ["AI plans", "User approves", "Rules execute"],
-    note: "Safety rules run separately from AI, so no instruction can switch them off.",
-    // Animation text shown under each step
-    example: "Buy NVDA · $500 · every Friday", // typed out under "AI plans"
-    awaiting: "Awaiting approval", // chip under "User approves", before…
-    approved: "Approved ✓", // …and after approval
-    result: "Order sent", // under "Rules execute"
+    title: "Agents can't move money out",
+    text: "They trade inside the account. Withdrawals and transfers never run from a chat.",
+    prompt: "Withdraw $1,000 to a new account", // chat line in the visual
+    blocked: "Blocked", // red chip after it
   },
   // Text used in the small looping animations on the cards
   visuals: {
@@ -332,7 +283,7 @@ export const footer = {
   tagline: "Agentic trading infrastructure",
   // Footer links; "Request a demo" is added after these automatically.
   nav: [
-    { label: "Product", href: "/#capabilities" },
+    { label: "Product", href: "/#flow" },
     { label: "Security", href: "/#security" },
     { label: "Solutions", href: "/#solutions" },
     { label: "FAQ", href: "/#faq" },
@@ -348,9 +299,9 @@ export const ownership = {
   // Phone visual (decorative)
   visual: {
     appLabel: "Your app",
-    prompt: "Buy $200 of Nvidia every Friday",
+    prompt: "Put $300 into my three ETFs every payday",
     planLabel: "Plan",
-    plan: "Buy NVDA · $200 · every Friday",
+    plan: "Buy 3 ETFs · $300 · every payday",
     approved: "Approved ✓",
     caption: `Powered in the background by ${SITE_NAME}`,
   },

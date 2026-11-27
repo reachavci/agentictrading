@@ -38,10 +38,10 @@ export const solutionPages: SolutionPage[] = [
       "Following those rules takes time. Users have to notice the moment, open the app and place the order. Most of the time, they don't.",
     ],
     prompts: [
-      "Every time the S&P 500 falls 3% in a week, invest $500.",
-      "Put every dividend back into the stock that paid it.",
-      "If a stock I own doubles, sell enough to get my money back.",
-      "Keep me at 70% stocks and 30% bonds. Check once a quarter.",
+      "Every time the S&P 500 falls 3% in a week, invest $500",
+      "Put every dividend back into the stock that paid it",
+      "If a stock I own doubles, sell enough to get my money back",
+      "Keep me at 70% stocks and 30% bonds. Check once a quarter",
     ],
     afterPrompts: "The agent turns each one into a clear plan. The user approves it once. From then on, it runs by itself.",
     number: {
@@ -61,10 +61,10 @@ export const solutionPages: SolutionPage[] = [
       "Prices move most when people aren't looking. A 6% drop at 3 a.m. A spike on a Sunday afternoon. By the time users check, the moment is gone.",
     ],
     prompts: [
-      "Buy $10 of Bitcoin every time it drops 1% in an hour.",
-      "When ETH hits a new monthly high, sell 10%.",
-      "Always keep 20% of my account in stablecoins.",
-      "Every Sunday night, move half my weekly gains into USDT.",
+      "Buy $10 of Bitcoin every time it drops 1% in an hour",
+      "When ETH hits a new monthly high, sell 10%",
+      "Always keep 20% of my account in stablecoins",
+      "Every Sunday night, move half my weekly gains into USDT",
     ],
     afterPrompts: "Users approve the plan once. The agent watches the market around the clock and acts the moment the rule is met.",
     number: {
@@ -84,10 +84,10 @@ export const solutionPages: SolutionPage[] = [
       "People open their banking app to see where their money went. Then they close it. Most of them mean to save more. Few actually do.",
     ],
     prompts: [
-      "Round up every card payment and invest the change.",
-      "When my salary comes in, keep $1,500 for bills and invest the rest.",
-      "If I spend less than $400 on food this month, invest what's left.",
-      "Set aside 10% of every freelance payment for taxes.",
+      "Round up every card payment and invest the change",
+      "When my salary comes in, keep $1,500 for bills and invest the rest",
+      "If I spend less than $400 on food this month, invest what's left",
+      "Set aside 10% of every freelance payment for taxes",
     ],
     afterPrompts: "The user approves the plan once. After that, it just happens, inside your app.",
     number: {

@@ -8,7 +8,7 @@ export const primaryButton =
 export const softButton =
   "inline-flex items-center justify-center gap-1.5 rounded-pill bg-accent-soft font-medium text-accent transition-colors hover:bg-accent-soft-hover hover:text-accent-hover";
 
-/** Shared card system used by Volume and Capabilities. */
+/** Shared card system used by Volume. */
 export const card = {
   grid: "mx-auto mt-10 max-w-[1200px] px-5 sm:px-8",
   item: "flex flex-col rounded-card bg-surface p-6",

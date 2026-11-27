@@ -29,10 +29,9 @@ prerendered as static HTML at build time, so it's fast and cheap to host on Verc
 - **Ownership (after Solutions):** edit `ownership` (heading, paragraph, closing line and the phone visual's text in `ownership.visual`).
 - **Solution pages:** edit `content/solutions.ts`. All three pages (`/solutions/brokers`, `/solutions/crypto-exchanges`, `/solutions/fintechs-and-banks`) share one template; each entry has the hero, prompts, number band, closing and trust line.
 - **Demo form:** edit `demo` (heading, field labels, button and confirmation text).
-- **Security:** edit `security` (`intro` is the short line under the heading). The `featured` block is the animated flow card (`flow` steps, `note` line, and the animation text: `example`, `awaiting`, `approved`, `result`). Each of the six `items` has a `visual` (from the list in the comment); the text inside those small animations is in `security.visuals`.
+- **Security:** edit `security` (`intro` is the short line under the heading). `note` is the line beside the heading. The `featured` block is the wide card above the six cards (`title`, `text`, and the visual's chat line `prompt` with its red `blocked` chip). Each of the six `items` has a `visual` (from the list in the comment); the text inside those small animations is in `security.visuals`.
 - **Chat examples:** edit `chatExamples`. Each one has a `prompt` and either 3 `plan` rows (shown for approval) or an `answer` card (`title`, 3 `rows`, `note`) for read-only questions. You can add or remove examples, and the counter adjusts.
 - **"Try it" in the hero:** edit `tryDemo`: the `Try:` label, the four `samples` (same format as chat examples), the `Approve` button, the saved line, the reply to free text and `resumeAfterMs` (how long without interaction before the automatic loop restarts; 25000 = 25 seconds).
-- **Capabilities:** edit `capabilities` (`text` = intro on the right) and `capabilities.items` (`title`, example `prompt`, `text`, `status` line and `statusTone`: `"active"`, `"awaiting"` or `"answered"`).
 
 Keep the quotes and commas as they are. If the site fails to build after an edit, a missing quote or comma is the usual cause.
 
@@ -81,12 +80,10 @@ components/
   solutions/NumberBand.tsx  Large counting number + explanation
   Volume.tsx        "One sentence, months of orders" cards with counting numbers
   Flow.tsx          Flow strip under the hero: five step cards with a travelling dot
-  FadeCard.tsx      Shared card shell: fade-up stagger on scroll (Volume, Capabilities)
-  Capabilities.tsx  Five capability cards; prompts type out once on scroll
+  FadeCard.tsx      Shared card shell: fade-up stagger on scroll (Volume)
   Security.tsx      Featured flow card + six security cards
-  SecurityFlow.tsx  Animated AI plans → User approves → Rules execute
   SecurityVisuals.tsx  Small looping animation on each security card
-  motion/           Shared animation helpers (looping steps, typing)
+  motion/           Shared animation helper (looping steps)
   Solutions.tsx     Three audience cards: label, headline, counting number, link
   Ownership.tsx     "Your users never leave your app" section with the phone visual
   Faq.tsx           Questions accordion (one open at a time); used on both pages
@@ -96,7 +93,7 @@ components/
   agentic/DarkLog.tsx  Dark log-lines card in the closing section
   Demo.tsx          "See it in action" section
   DemoForm.tsx      Demo form (opens the visitor's email app for now)
-  ui.ts             Shared button styles and the card styles used by Volume and Capabilities
+  ui.ts             Shared button styles and the card styles used by Volume
   SectionHeader.tsx Eyebrow, heading and intro used by each section
   Reveal.tsx        Fade-up when a section scrolls into view
   ChatDemo.tsx      The animated chat (typing → plan → approval loop); in the hero also "Try:" chips, a real input and an Approve button
@@ -109,7 +106,7 @@ content/
   agentic-trading.ts  ← text for the /agentic-trading page
   why-agentic-trading.ts  ← text for the essay page
   solutions.ts      ← text for the three solution pages
-  site.ts           ← ALL text, prompts, plans and capabilities
+  site.ts           ← ALL text, prompts and plans
 public/
   og-image.png      Share preview image (placeholder)
   robots.txt        Allows crawling (so the noindex signals can be seen)
@@ -121,7 +118,7 @@ next.config.ts      Build settings + the X-Robots-Tag noindex header
 
 - **Design:** light theme, Geist and Geist Mono fonts, near-black text. Blue (#2563EB) is the brand accent: buttons, links, eyebrows, the rotating headline verb, active menu link and focus rings. Green, amber, red and grey are used only as status colours (green = active/approved/within limits, amber = awaiting, red = blocked/rejected, grey = paused). All colours are in `tailwind.config.ts`.
 - **Animations:** the security animations start when they scroll into view, loop gently, and pause while off-screen.
-- **Reduced motion:** visitors who turn on "reduce motion" in their device settings see the first chat example already approved, the hero verb fixed on "trade", capability prompts already typed, the flow strip with all five cards and no moving dot, every security animation in its finished state, and no scroll fade-ins.
+- **Reduced motion:** visitors who turn on "reduce motion" in their device settings see the first chat example already approved, the hero verb fixed on "trade", the flow strip with all five cards and no moving dot, every security animation in its finished state, and no scroll fade-ins.
 - **Demo form:** there's no backend yet. Submitting opens the visitor's email app with their details filled in, addressed to `DEMO_EMAIL`, then shows a confirmation. `TODO`s in `content/site.ts` and `components/DemoForm.tsx` mark where to plug in a real form service.
 - No analytics or tracking is included.
 

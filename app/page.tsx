@@ -3,7 +3,6 @@ import Hero from "@/components/Hero";
 import Flow from "@/components/Flow";
 import EssayTeaser from "@/components/EssayTeaser";
 import Volume from "@/components/Volume";
-import Capabilities from "@/components/Capabilities";
 import Security from "@/components/Security";
 import Solutions from "@/components/Solutions";
 import Ownership from "@/components/Ownership";
@@ -20,7 +19,6 @@ export default function Home() {
         <Flow />
         <EssayTeaser />
         <Volume />
-        <Capabilities />
         <Security />
         <Solutions />
         <Ownership />
