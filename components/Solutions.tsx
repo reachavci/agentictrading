@@ -5,7 +5,6 @@ import { useInView } from "framer-motion";
 import { solutions } from "@/content/site";
 import { CountUp } from "./CountUp";
 import { ArrowRightIcon } from "./icons";
-import Reveal from "./Reveal";
 import SectionHeader from "./SectionHeader";
 import { useReducedMotionSafe } from "./useReducedMotionSafe";
 
@@ -43,7 +42,7 @@ export default function Solutions() {
     <section id="solutions" aria-labelledby="solutions-title" className="scroll-mt-16 border-t border-line py-16 sm:py-20">
       <SectionHeader id="solutions-title" eyebrow={solutions.eyebrow} title={solutions.title} text={solutions.text} />
 
-      <Reveal className="mx-auto mt-10 max-w-[1200px] px-5 sm:px-8" delay={0.08}>
+      <div className="mx-auto mt-10 max-w-[1200px] px-5 sm:px-8">
         <ul className="grid gap-4 lg:grid-cols-3">
           {solutions.items.map((item) => (
             <li key={item.href}>
@@ -51,7 +50,7 @@ export default function Solutions() {
             </li>
           ))}
         </ul>
-      </Reveal>
+      </div>
     </section>
   );
 }

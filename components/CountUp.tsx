@@ -6,9 +6,10 @@ const COUNT_MS = 1200;
 const MIN_COUNT = 10; // smaller numbers just appear
 
 /**
- * A number that counts up from 0 once `start` is true. The final value is always in the page
- * (invisible while counting), so screen readers and search engines read it; the moving digits
- * are drawn with CSS and aria-hidden.
+ * A number that counts up from 0 once `start` is true. Before that (server render, print,
+ * screenshots) and with reduced motion it simply shows the final value. The final value is always in
+ * the page (invisible while counting), so screen readers and search engines read it; the moving
+ * digits are drawn with CSS and aria-hidden.
  */
 export function CountUp({ value, text, start, reduce }: { value: number; text: string; start: boolean; reduce: boolean }) {
   const [n, setN] = useState<number | null>(null); // null = not started
@@ -26,7 +27,7 @@ export function CountUp({ value, text, start, reduce }: { value: number; text: s
     return () => cancelAnimationFrame(raf);
   }, [start, reduce, value]);
 
-  const counting = !reduce && n !== value;
+  const counting = !reduce && n !== null && n !== value;
   return (
     <span className="relative inline-block tabular-nums">
       <span className={counting ? "opacity-0" : ""}>{text}</span>
@@ -37,13 +38,14 @@ export function CountUp({ value, text, start, reduce }: { value: number; text: s
   );
 }
 
-/** Splits "365 orders a year" into text and numbers; numbers ≥ 10 count up. */
+/** Splits "365 orders a year" into text and numbers; numbers ≥ 10 count up (not parts of "24/7"). */
 export function Stat({ label, start, reduce }: { label: string; start: boolean; reduce: boolean }) {
   const parts = label.split(/(\d[\d,]*)/);
   return (
     <>
       {parts.map((part, i) => {
-        const value = /^\d/.test(part) ? Number(part.replace(/,/g, "")) : NaN;
+        const inRatio = parts[i - 1]?.endsWith("/") || parts[i + 1]?.startsWith("/");
+        const value = /^\d/.test(part) && !inRatio ? Number(part.replace(/,/g, "")) : NaN;
         return value >= MIN_COUNT ? <CountUp key={i} value={value} text={part} start={start} reduce={reduce} /> : <span key={i}>{part}</span>;
       })}
     </>

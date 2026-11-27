@@ -67,6 +67,7 @@ export default function DemoForm() {
       <button type="submit" className={`${primaryButton} mt-6 h-12 w-full px-7 text-base sm:w-auto`}>
         {demo.submitLabel}
       </button>
+      <p className="mt-3 text-[13px] text-ink-muted">{demo.privacyNote}</p>
     </form>
   );
 }

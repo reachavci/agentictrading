@@ -42,6 +42,12 @@ const config: Config = {
           "blocked-fg": "#B91C1C",
           live: "#16A34A", // non-text status marks: live dot, "Active" toggle
         },
+        // ImagePanel background: pale slate-blue sky fading to warm off-white
+        panel: {
+          sky: "#DCE5F0",
+          mist: "#ECEFF3",
+          warm: "#F8F4EE",
+        },
       },
       borderRadius: {
         pill: "999px",
@@ -61,11 +67,16 @@ const config: Config = {
         blink: { "0%, 49%": { opacity: "1" }, "50%, 100%": { opacity: "0" } },
         marquee: { from: { transform: "translateX(0)" }, to: { transform: "translateX(-50%)" } },
         pulse: { "0%": { boxShadow: "0 0 0 0 rgba(22,163,74,0.45)" }, "70%, 100%": { boxShadow: "0 0 0 6px rgba(22,163,74,0)" } },
+        // Dot travelling along a connector (flow diagram)
+        "travel-x": { "0%": { left: "0%", opacity: "0" }, "12%, 88%": { opacity: "1" }, "100%": { left: "100%", opacity: "0" } },
+        "travel-y": { "0%": { top: "0%", opacity: "0" }, "12%, 88%": { opacity: "1" }, "100%": { top: "100%", opacity: "0" } },
       },
       animation: {
         blink: "blink 1s step-end infinite",
         marquee: "marquee 48s linear infinite",
         pulse: "pulse 2s ease-out infinite",
+        "travel-x": "travel-x 3.2s ease-in-out infinite",
+        "travel-y": "travel-y 3.2s ease-in-out infinite",
       },
     },
   },

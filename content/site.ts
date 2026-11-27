@@ -162,27 +162,49 @@ export const essayTeaser = {
 export const volume = {
   eyebrow: "Volume",
   title: "One sentence, months of orders",
-  text: "Agents don't just make trading easier. They turn your users' intent into recurring order flow. That's how platforms will capture volume.",
+  text: "Agents turn your users' intent into recurring order flow.",
   items: [
     { stat: "365 orders a year", prompt: "Buy $20 of Bitcoin every day", text: "One message, a full year of daily orders." },
     { stat: "36 orders a year", prompt: "Invest part of my salary into three ETFs every month", text: "Recurring investing, without opening an order screen." },
-    { stat: "When it matters", prompt: "If the dollar jumps 2% in a day, move 20% of my cash into dollars", text: "Orders that fire exactly when users usually freeze." },
+    { stat: "24/7", prompt: "If the dollar jumps 2% in a day, move 20% of my cash into dollars", text: "Orders that fire exactly when users usually freeze." },
     { stat: "1 decision, 2 orders", prompt: "Sell half at +10%, the rest at +20%", text: "One decision becomes orders that run on their own." },
   ],
 };
 
-// ── Flow strip (under the hero) ─────────────────────────────────
-// Five small step cards, left to right. chipTone "approved" shows the example as a green status chip.
+// ── How it works: architecture diagram (under the hero) ──────────
+// Three boxes left to right: your app → [LOGGEDIN] → your systems. Rows with a `status` show it as a chip
+// ("approved" = green, "info" = grey).
 export const flow = {
-  ariaLabel: "From request to order", // for screen readers (the strip has no visible heading)
-  steps: [
-    { label: "User asks", chip: "Sell half my Tesla if it falls 10%" },
-    { label: "AI plans", chip: "Sell 50% TSLA · if 10% below cost" },
-    { label: "User approves", chip: "Approved ✓", chipTone: "approved" },
-    { label: "Rules check", chip: "Within limits ✓", chipTone: "approved" },
-    { label: "Order sent", chip: "Tuesday 11:02 · filled" },
-  ] as { label: string; chip: string; chipTone?: "approved" }[],
+  eyebrow: "How it works",
+  title: "One layer between your users and their orders",
+  text: "Your users chat in your app. Orders run through your systems.",
+  app: { label: "Your app", prompt: "Sell half my Tesla if it falls 10%" },
+  layer: {
+    label: SITE_NAME,
+    rows: [
+      { label: "AI plans" },
+      { label: "User approves", status: "✓", tone: "approved" },
+      { label: "Rules check", status: "✓ Within limits", tone: "approved" },
+    ],
+  },
+  systems: {
+    label: "Your systems",
+    rows: [
+      { label: "Order system", status: "→ Order sent", tone: "approved" },
+      { label: "Balances & positions", status: "read-only", tone: "info" },
+      { label: "Audit log" },
+    ],
+  },
+} as {
+  eyebrow: string;
+  title: string;
+  text: string;
+  app: { label: string; prompt: string };
+  layer: { label: string; rows: FlowRow[] };
+  systems: { label: string; rows: FlowRow[] };
 };
+export type FlowRow = { label: string; status?: string; tone?: "approved" | "info" };
+
 
 // ── Security ────────────────────────────────────────────────────
 // visual must be one of: "data", "autonomy", "limits", "alert", "record", "stop"
@@ -190,7 +212,6 @@ export type SecurityVisual = "data" | "autonomy" | "limits" | "alert" | "record"
 
 export const security = {
   eyebrow: "Security",
-  intro: "Agents do the work. Your users stay in control.", // short line under the heading
   // Text link under the security cards (arrow is added automatically)
   linkLabel: "See how control works",
   linkHref: "/agentic-trading",
@@ -294,11 +315,12 @@ export const footer = {
 // ── Ownership (after Solutions) ─────────────────────────────────
 export const ownership = {
   title: "Your users never leave your app",
-  text: "They talk to the agent in your app, under your name. They approve plans on your screens. Their orders run through your systems, and every commission stays with you.",
+  text: "They talk to the agent in your app, under your name. Orders run through your systems, and every commission stays with you.",
   closing: "More orders from the users you already have.",
   // Phone visual (decorative)
   visual: {
     appLabel: "Your app",
+    agentMessage: "Hi Ayşe, your salary arrived today.", // first message in the thread (from the agent)
     prompt: "Put $300 into my three ETFs every payday",
     planLabel: "Plan",
     plan: "Buy 3 ETFs · $300 · every payday",
@@ -359,6 +381,7 @@ export const demo = {
     email: { label: "Work email", placeholder: "jane@acme.com" },
   },
   submitLabel: "Request a demo",
+  privacyNote: "We only use these details to reply to your demo request.", // small line under the button
   emailSubject: "Demo request",
   confirmTitle: "Thanks, your email is ready to send",
   confirmText: "Your email app should have opened with your details. Press send and we'll get back to you.",

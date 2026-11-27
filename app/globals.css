@@ -27,3 +27,11 @@
     scroll-behavior: auto;
   }
 }
+
+/* Printing: show sections that fade in on scroll, even if they were never scrolled to */
+@media print {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

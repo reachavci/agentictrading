@@ -163,12 +163,15 @@ export default function ChatDemo({ interactive = false }: { interactive?: boolea
 
   // Start the loop once mounted; stop everything on unmount.
   useEffect(() => {
-    startLoop();
+    const first = setTimeout(startLoop, 0);
     const t = timers.current;
+    const ids = runId;
+    const idle = idleTimer;
     return () => {
-      runId.current++;
+      clearTimeout(first);
+      ids.current++; // cancels the running loop (a counter, not a DOM node)
       t.forEach(clearTimeout);
-      if (idleTimer.current) clearTimeout(idleTimer.current);
+      if (idle.current) clearTimeout(idle.current);
     };
   }, [startLoop]);
 

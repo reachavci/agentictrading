@@ -22,13 +22,13 @@ prerendered as static HTML at build time, so it's fast and cheap to host on Verc
 - **Essay teaser (under the hero):** edit `essayTeaser` (heading, paragraph and the "Read more" link to `/why-agentic-trading`).
 - **Essay page:** edit `content/why-agentic-trading.ts`. The body is a list of blocks: paragraphs (`"p"`) and bulleted lists (`"list"`).
 - **Volume:** edit `volume` (`stat`, `prompt`, `text` per card). Numbers of 10 or more in a `stat` count up on scroll.
-- **Flow strip (under the hero):** edit `flow.steps` (`label` and example `chip` per card; `chipTone: "approved"` shows the example as a green status chip). A blue dot walks from card to card when the strip is on screen.
+- **How it works (under the hero):** edit `flow`: eyebrow, heading, the line beside it, and the three diagram boxes (`app` with its chat line, `layer` and `systems` with their rows; a row's `status` shows as a chip, green for `tone: "approved"`, grey for `"info"`).
 - **Menu links:** edit `header.nav` (top menu) and `footer.nav` (footer). They point to homepage sections as `/#section`, so they work from every page.
 - **FAQ:** edit `faq.items` (`q` = question, `a` = answer).
 - **Solutions (homepage cards):** edit `solutions.items` (`label`, `headline`, `number` with `value`/`suffix`/`label`, `text`, and `href` to its page). The number counts up on scroll; the whole card links to the page.
-- **Ownership (after Solutions):** edit `ownership` (heading, paragraph, closing line and the phone visual's text in `ownership.visual`).
+- **Ownership (after Solutions):** edit `ownership` (heading, paragraph, closing line and the phone visual's text in `ownership.visual`, including the agent's first message `agentMessage`).
 - **Solution pages:** edit `content/solutions.ts`. All three pages (`/solutions/brokers`, `/solutions/crypto-exchanges`, `/solutions/fintechs-and-banks`) share one template; each entry has the hero, prompts, number band, closing and trust line.
-- **Demo form:** edit `demo` (heading, field labels, button and confirmation text).
+- **Demo form:** edit `demo` (heading, field labels, button, the small `privacyNote` under it, and confirmation text).
 - **Security:** edit `security` (`intro` is the short line under the heading). `note` is the line beside the heading. The `featured` block is the wide card above the six cards (`title`, `text`, and the visual's chat line `prompt` with its red `blocked` chip). Each of the six `items` has a `visual` (from the list in the comment); the text inside those small animations is in `security.visuals`.
 - **Chat examples:** edit `chatExamples`. Each one has a `prompt` and either 3 `plan` rows (shown for approval) or an `answer` card (`title`, 3 `rows`, `note`) for read-only questions. You can add or remove examples, and the counter adjusts.
 - **"Try it" in the hero:** edit `tryDemo`: the `Try:` label, the four `samples` (same format as chat examples), the `Approve` button, the saved line, the reply to free text and `resumeAfterMs` (how long without interaction before the automatic loop restarts; 25000 = 25 seconds).
@@ -59,6 +59,8 @@ npm run build
 
 Then run `npx next start` to serve that build at http://localhost:3000.
 
+To check the code: `npm run lint` (ESLint with the Next.js rules) and `npm run typecheck`.
+
 ## Folder structure
 
 ```
@@ -79,14 +81,15 @@ components/
   solutions/InTheirWords.tsx  Prompt bubbles with "Plan approved ✓" chips
   solutions/NumberBand.tsx  Large counting number + explanation
   Volume.tsx        "One sentence, months of orders" cards with counting numbers
-  Flow.tsx          Flow strip under the hero: five step cards with a travelling dot
+  Flow.tsx          "How it works" diagram: your app → [LOGGEDIN] → your systems, with travelling dots
+  ImagePanel.tsx    Rounded frame with the soft sky gradient and grain (hero chat, diagram, ownership phone)
   FadeCard.tsx      Shared card shell: fade-up stagger on scroll (Volume)
   Security.tsx      Featured flow card + six security cards
   SecurityVisuals.tsx  Small looping animation on each security card
   motion/           Shared animation helper (looping steps)
   Solutions.tsx     Three audience cards: label, headline, counting number, link
   Ownership.tsx     "Your users never leave your app" section with the phone visual
-  Faq.tsx           Questions accordion (one open at a time); used on both pages
+  Faq.tsx           Questions accordion (first one open on load; each opens and closes on its own); used on both pages
   agentic/Pillars.tsx  The three alternating pillars on /agentic-trading
   agentic/HeroVisual.tsx  Dark hero card: plan card + shield check
   agentic/DecisionFlow.tsx  Pillar 2 flowchart: request → check limits → three branches
@@ -117,8 +120,8 @@ next.config.ts      Build settings + the X-Robots-Tag noindex header
 ## Behaviour notes
 
 - **Design:** light theme, Geist and Geist Mono fonts, near-black text. Blue (#2563EB) is the brand accent: buttons, links, eyebrows, the rotating headline verb, active menu link and focus rings. Green, amber, red and grey are used only as status colours (green = active/approved/within limits, amber = awaiting, red = blocked/rejected, grey = paused). All colours are in `tailwind.config.ts`.
-- **Animations:** the security animations start when they scroll into view, loop gently, and pause while off-screen.
-- **Reduced motion:** visitors who turn on "reduce motion" in their device settings see the first chat example already approved, the hero verb fixed on "trade", the flow strip with all five cards and no moving dot, every security animation in its finished state, and no scroll fade-ins.
+- **Animations:** animated cards (security visuals, Volume and Solutions numbers, the ownership phone) show their finished state by default, so the page never looks empty in a screenshot or when printed. They animate only once they scroll into view, and the looping ones pause while off-screen.
+- **Reduced motion:** visitors who turn on "reduce motion" in their device settings see the first chat example already approved, the hero verb fixed on "trade", the "How it works" diagram with the dots standing still, every security animation in its finished state, and no scroll fade-ins.
 - **Demo form:** there's no backend yet. Submitting opens the visitor's email app with their details filled in, addressed to `DEMO_EMAIL`, then shows a confirmation. `TODO`s in `content/site.ts` and `components/DemoForm.tsx` mark where to plug in a real form service.
 - No analytics or tracking is included.
 

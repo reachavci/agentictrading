@@ -9,7 +9,7 @@ export default function Security() {
   const { featured } = security;
   return (
     <section id="security" aria-labelledby="security-title" className="scroll-mt-16 border-t border-line py-16 sm:py-20">
-      <SectionHeader id="security-title" eyebrow={security.eyebrow} title={security.title} subtitle={security.intro} text={security.note} />
+      <SectionHeader id="security-title" eyebrow={security.eyebrow} title={security.title} text={security.note} />
 
       <div className="mx-auto mt-10 max-w-[1200px] px-5 sm:px-8">
         {/* Featured card: a withdrawal request is blocked */}
@@ -27,9 +27,8 @@ export default function Security() {
           </div>
         </Reveal>
 
-        {/* Security cards */}
-        <Reveal delay={0.12}>
-          <ul className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {/* Security cards (always visible; their small animations start on scroll) */}
+        <ul className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {security.items.map((item, i) => (
               <li key={item.title} className="rounded-card bg-surface p-6">
                 <SecurityVisualStage visual={item.visual} delay={i * 300} />
@@ -38,7 +37,6 @@ export default function Security() {
               </li>
             ))}
           </ul>
-        </Reveal>
 
         <a
           href={security.linkHref}

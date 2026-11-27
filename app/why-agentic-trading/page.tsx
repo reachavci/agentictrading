@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { ArrowRightIcon } from "@/components/icons";
@@ -28,10 +29,10 @@ export default function WhyAgenticTradingPage() {
       <Header />
       <main className="px-5 pb-24 pt-10 sm:px-8 sm:pb-32 sm:pt-16">
         <article className="mx-auto max-w-[680px]">
-          <a href="/" className="group inline-flex items-center gap-1.5 rounded-md text-[15px] font-medium text-accent transition-colors hover:text-accent-hover">
+          <Link href="/" className="group inline-flex items-center gap-1.5 rounded-md text-[15px] font-medium text-accent transition-colors hover:text-accent-hover">
             <ArrowRightIcon className="h-4 w-4 rotate-180 motion-safe:transition-transform group-hover:-translate-x-0.5" />
             {backLabel}
-          </a>
+          </Link>
 
           <h1 className="mt-10 text-[36px] font-semibold leading-[1.08] tracking-[-0.04em] text-ink [text-wrap:balance] sm:text-[48px]">
             {title}

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { SITE_NAME, header } from "@/content/site";
 import { CloseIcon, MenuIcon, ShieldCheckIcon } from "./icons";
@@ -58,10 +59,10 @@ export default function Header() {
       }`}
     >
       <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-3 px-5 max-[359px]:px-4 sm:px-8">
-        <a href="/" className="flex shrink-0 items-center gap-2 rounded-md text-[17px] font-semibold tracking-[-0.02em] text-ink max-[359px]:gap-1.5 max-[359px]:text-[15px]">
+        <Link href="/" className="flex shrink-0 items-center gap-2 rounded-md text-[17px] font-semibold tracking-[-0.02em] text-ink max-[359px]:gap-1.5 max-[359px]:text-[15px]">
           <ShieldCheckIcon className="h-[22px] w-[22px] max-[359px]:h-5 max-[359px]:w-5" />
           <span>{SITE_NAME}</span>
-        </a>
+        </Link>
 
         <div className="flex items-center gap-2 max-[359px]:gap-1 md:gap-8">
           {/* Desktop links */}

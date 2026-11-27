@@ -34,9 +34,12 @@ export default function HeroPrompts() {
 
   useEffect(() => {
     if (!running) return;
-    setTick((t) => (t < 0 ? 0 : t));
+    const first = setTimeout(() => setTick((t) => (t < 0 ? 0 : t)), 0);
     const id = setInterval(() => setTick((t) => t + 1), TICK_MS);
-    return () => clearInterval(id);
+    return () => {
+      clearTimeout(first);
+      clearInterval(id);
+    };
   }, [running]);
 
   if (reduce) return null;

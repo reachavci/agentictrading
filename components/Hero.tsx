@@ -1,6 +1,7 @@
 import { header, hero } from "@/content/site";
 import ChatDemo from "./ChatDemo";
 import HeroPrompts from "./HeroPrompts";
+import ImagePanel from "./ImagePanel";
 import RotatingVerb from "./RotatingVerb";
 import { ArrowRightIcon } from "./icons";
 import { primaryButton, softButton } from "./ui";
@@ -39,10 +40,12 @@ export default function Hero() {
       </div>
 
       {/* Product window */}
-      <div className="relative mx-auto mt-14 max-w-[848px] px-5 sm:mt-16 sm:px-8">
-        <div className="rounded-panel bg-surface p-3 shadow-[0_30px_80px_-40px_rgba(11,18,32,0.25)] sm:p-8">
-          <ChatDemo interactive />
-        </div>
+      <div className="relative mx-auto mt-14 max-w-[1200px] px-5 sm:mt-16 sm:px-8">
+        <ImagePanel className="px-3 py-6 sm:px-10 sm:py-12 lg:py-14">
+          <div className="mx-auto max-w-[784px]">
+            <ChatDemo interactive />
+          </div>
+        </ImagePanel>
       </div>
     </section>
   );

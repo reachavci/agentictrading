@@ -13,18 +13,27 @@ type Options = {
 
 /**
  * Drives a looping animation as a list of steps, each with a duration (ms).
- * - Starts when the element scrolls into view; pauses while it's off-screen.
+ * - Shows `finalStep` (the finished state) until the element first scrolls into view, so the
+ *   server render, print and screenshots never look empty.
+ * - Then starts from step 0 and loops; pauses while it's off-screen.
  * - With "reduce motion", it stays on `finalStep` and never moves.
  */
 export function useSequence<T extends HTMLElement = HTMLDivElement>(durations: number[], { delay = 0, finalStep }: Options) {
   const ref = useRef<T>(null);
   const reduce = useReducedMotionSafe();
   const inView = useInView(ref, { amount: 0.35 });
-  const [step, setStep] = useState(0);
+  const [step, setStep] = useState(finalStep);
+  const started = useRef(false);
   const running = reduce === false && inView;
 
   useEffect(() => {
     if (!running) return;
+    if (!started.current) {
+      // First time on screen: restart from the beginning
+      started.current = true;
+      setStep(0);
+      return;
+    }
     const ms = durations[step] + (step === 0 ? delay : 0);
     const t = setTimeout(() => setStep((s) => (s + 1) % durations.length), ms);
     return () => clearTimeout(t);

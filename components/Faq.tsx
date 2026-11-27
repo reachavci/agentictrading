@@ -6,7 +6,7 @@ import Reveal from "./Reveal";
 import SectionHeader from "./SectionHeader";
 
 /**
- * Accordion: one answer open at a time, first one open on load.
+ * Accordion: only the first answer is open on load; each question opens and closes on its own.
  * Questions are real buttons (Enter/Space toggle); Up/Down/Home/End move between them.
  * Closed answers stay in the HTML (hidden from screen readers and keyboard via `inert`).
  */
@@ -18,7 +18,7 @@ type FaqContent = { eyebrow: string; title: string; items: { q: string; a: strin
  */
 export default function Faq({ content: faq = homeFaq, layout = "stacked" }: { content?: FaqContent; layout?: "stacked" | "split" }) {
   const split = layout === "split";
-  const [open, setOpen] = useState<number | null>(0);
+  const [open, setOpen] = useState<Set<number>>(() => new Set([0]));
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
 
   function onKeyDown(e: React.KeyboardEvent, i: number) {
@@ -52,7 +52,7 @@ export default function Faq({ content: faq = homeFaq, layout = "stacked" }: { co
         )}
         <ul className={`border-t border-line ${split ? "" : "max-w-[800px]"}`}>
           {faq.items.map((item, i) => {
-            const isOpen = open === i;
+            const isOpen = open.has(i);
             return (
               <li key={item.q} className="border-b border-line">
                 <h3>
@@ -64,7 +64,14 @@ export default function Faq({ content: faq = homeFaq, layout = "stacked" }: { co
                     type="button"
                     aria-expanded={isOpen}
                     aria-controls={`faq-a-${i}`}
-                    onClick={() => setOpen(isOpen ? null : i)}
+                    onClick={() =>
+                      setOpen((prev) => {
+                        const next = new Set(prev);
+                        if (next.has(i)) next.delete(i);
+                        else next.add(i);
+                        return next;
+                      })
+                    }
                     onKeyDown={(e) => onKeyDown(e, i)}
                     className="flex w-full items-center justify-between gap-6 rounded-md py-5 text-left text-lg font-semibold tracking-[-0.02em] text-ink"
                   >
