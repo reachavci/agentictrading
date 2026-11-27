@@ -9,6 +9,8 @@ type Options = {
   delay?: number;
   /** Step to show when the visitor prefers reduced motion (the "finished" state). */
   finalStep: number;
+  /** Play through once and stay on `finalStep` (no loop). */
+  once?: boolean;
 };
 
 /**
@@ -18,7 +20,7 @@ type Options = {
  * - Then starts from step 0 and loops; pauses while it's off-screen.
  * - With "reduce motion", it stays on `finalStep` and never moves.
  */
-export function useSequence<T extends HTMLElement = HTMLDivElement>(durations: number[], { delay = 0, finalStep }: Options) {
+export function useSequence<T extends HTMLElement = HTMLDivElement>(durations: number[], { delay = 0, finalStep, once = false }: Options) {
   const ref = useRef<T>(null);
   const reduce = useReducedMotionSafe();
   const inView = useInView(ref, { amount: 0.35 });
@@ -34,12 +36,13 @@ export function useSequence<T extends HTMLElement = HTMLDivElement>(durations: n
       setStep(0);
       return;
     }
+    if (once && step === finalStep) return; // finished: hold the final state
     const ms = durations[step] + (step === 0 ? delay : 0);
     const t = setTimeout(() => setStep((s) => (s + 1) % durations.length), ms);
     return () => clearTimeout(t);
     // durations are constant per component
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [running, step, delay]);
+  }, [running, step, delay, once, finalStep]);
 
   return { ref, step: reduce ? finalStep : step, running, reduce: reduce === true };
 }

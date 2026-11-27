@@ -76,8 +76,8 @@ export default function DecisionFlow() {
     : null;
   const dotVisible = step !== 2 && step !== 7;
   const nodeOn = (on: boolean) =>
-    `rounded-input border bg-bg px-3 py-2 text-center text-xs font-medium text-ink transition-[border-color,box-shadow] duration-300 ${
-      on ? "border-accent shadow-[0_0_0_3px_rgba(37,99,235,0.12)]" : "border-line"
+    `rounded-input border bg-surface px-3 py-2 text-center text-xs font-medium text-ink transition-[border-color,box-shadow] duration-300 ${
+      on ? "border-accent shadow-[0_0_0_3px_rgba(15,81,50,0.12)]" : "border-line"
     }`;
 
   return (
@@ -105,7 +105,7 @@ export default function DecisionFlow() {
                 ref={(el) => {
                   branchEls.current[i] = el;
                 }}
-                className={`flex w-full flex-col items-center gap-2 rounded-input border bg-bg px-2 py-3 text-center transition-colors duration-300 ${
+                className={`flex w-full flex-col items-center gap-2 rounded-input border bg-surface px-2 py-3 text-center transition-colors duration-300 ${
                   on ? TONE_RING[b.tone] : "border-line"
                 }`}
               >
@@ -120,7 +120,7 @@ export default function DecisionFlow() {
       {/* Travelling dot */}
       {dot && !reduce && (
         <span
-          className={`pointer-events-none absolute h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent shadow-[0_0_0_4px_rgba(37,99,235,0.2)] ${
+          className={`pointer-events-none absolute h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent shadow-[0_0_0_4px_rgba(15,81,50,0.2)] ${
             step === 0 || step === 2 ? "" : "transition-[left,top,opacity] duration-500 ease-in-out"
           } ${dotVisible ? "opacity-100" : "opacity-0"}`}
           style={{ left: dot.x, top: dot.y }}

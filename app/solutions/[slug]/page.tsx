@@ -97,7 +97,7 @@ export default async function SolutionPageRoute({ params }: Params) {
                 </p>
               ))}
               {page.trust && (
-                <div className="flex gap-4 rounded-card bg-surface p-6 sm:p-8">
+                <div className="flex gap-4 rounded-card border border-line bg-surface p-6 shadow-card sm:p-8">
                   <ShieldCheckIcon className="h-7 w-7 shrink-0 text-accent" />
                   <p className="text-base leading-relaxed text-ink [text-wrap:pretty] sm:text-lg">{page.trust}</p>
                 </div>

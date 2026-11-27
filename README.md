@@ -1,6 +1,6 @@
-# Probe Route: landing page
+# ZINK: landing page
 
-Landing page for "Probe Route: agentic trading infrastructure".
+Landing page for "ZINK: agentic trading infrastructure".
 Built with Next.js (App Router), TypeScript, Tailwind CSS and Framer Motion. The page is
 prerendered as static HTML at build time, so it's fast and cheap to host on Vercel.
 
@@ -15,27 +15,25 @@ prerendered as static HTML at build time, so it's fast and cheap to host on Verc
 
 **All text lives in the content files:** [`content/site.ts`](content/site.ts) for the homepage, header and footer, [`content/agentic-trading.ts`](content/agentic-trading.ts) for the `/agentic-trading` page, and [`content/why-agentic-trading.ts`](content/why-agentic-trading.ts) for the `/why-agentic-trading` essay. You don't need to touch anything else.
 
-- **Company name:** change `SITE_NAME = "Probe Route"` at the top. It updates the header, page title and share preview.
+- **Company name:** change `SITE_NAME = "ZINK"` at the top (always in capitals). It updates the logo, page titles, FAQ and share preview.
 - **Demo request email:** change `DEMO_EMAIL` near the top. The demo form opens the visitor's email app addressed to it.
-- **Headlines and buttons:** edit the `hero`, `header` and `footer` blocks.
-- **Hero:** `hero.title` is the headline. The large line under it is `hero.sublineStart` + rotating `hero.sublineVerbs` + `hero.sublineEnd`; screen readers and search engines read `hero.verbsReadable` ("trade, invest and hedge") in place of the rotating verb. `hero.floatingPrompts` are the faint prompts at the left and right edges (shown only on screens 1400px and wider, hidden with reduced motion).
-- **Essay teaser (under the hero):** edit `essayTeaser` (heading, paragraph and the "Read more" link to `/why-agentic-trading`).
-- **Essay page:** edit `content/why-agentic-trading.ts`. The body is a list of blocks: paragraphs (`"p"`) and bulleted lists (`"list"`).
-- **Volume:** edit `volume` (`stat`, `prompt`, `text` per card). Numbers of 10 or more in a `stat` count up on scroll.
-- **How it works (under the hero):** edit `flow`: eyebrow, heading, the line beside it, and the three diagram boxes (`app` with its chat line, `layer` and `systems` with their rows; a row's `status` shows as a chip, green for `tone: "approved"`, grey for `"info"`).
-- **Menu links:** edit `header.nav` (top menu) and `footer.nav` (footer). They point to homepage sections as `/#section`, so they work from every page.
-- **FAQ:** edit `faq.items` (`q` = question, `a` = answer).
-- **Solutions (homepage cards):** edit `solutions.items` (`label`, `headline`, `number` with `value`/`suffix`/`label`, `text`, and `href` to its page). The number counts up on scroll; the whole card links to the page.
-- **Ownership (after Solutions):** edit `ownership` (heading, paragraph, closing line and the phone visual's text in `ownership.visual`, including the agent's first message `agentMessage`).
-- **Solution pages:** edit `content/solutions.ts`. All three pages (`/solutions/brokers`, `/solutions/crypto-exchanges`, `/solutions/fintechs-and-banks`) share one template; each entry has the hero, prompts, number band, closing and trust line.
-- **Demo form:** edit `demo` (heading, field labels, button, the small `privacyNote` under it, and confirmation text).
-- **Security:** edit `security` (`intro` is the short line under the heading). `note` is the line beside the heading. The `featured` block is the wide card above the six cards (`title`, `text`, and the visual's chat line `prompt` with its red `blocked` chip). Each of the six `items` has a `visual` (from the list in the comment); the text inside those small animations is in `security.visuals`.
-- **Chat examples:** edit `chatExamples`. Each one has a `prompt` and either 3 `plan` rows (shown for approval) or an `answer` card (`title`, 3 `rows`, `note`) for read-only questions. You can add or remove examples, and the counter adjusts.
-- **"Try it" in the hero:** edit `tryDemo`: the `Try:` label, the four `samples` (same format as chat examples), the `Approve` button, the saved line, the reply to free text and `resumeAfterMs` (how long without interaction before the automatic loop restarts; 25000 = 25 seconds).
+- **Menu:** edit `header.nav`. An entry with `items` becomes a dropdown (Products, Solutions); an entry with `href` is a plain link.
+- **Hero:** `hero.eyebrow`, the headline `hero.titleStart` + rotating `hero.titleVerbs` + `hero.titleEnd` (screen readers read `hero.verbsReadable`), `hero.sub`, the buttons, and `hero.marquee` (the scrolling example commands under the chat).
+- **Chat examples:** edit `chatExamples` (the automatic loop) and `tryDemo` (the "Try:" chips, the Approve button, the reply to free text and `resumeAfterMs`, 25000 = 25 seconds).
+- **Solutions (tabs):** edit `solutions.items`: `label` (tab), `headline`, `number`, `text`, `href`, and `visual` (chat message, plan rows, badge text and `tone`).
+- **Products:** edit `products.agent`, `products.controls` and `products.audit` (name, headline, text and the text inside each visual).
+- **How it works:** edit `flow` (heading, line and the three diagram boxes).
+- **Essay teaser and Volume:** edit `essayTeaser` and `volume`. Numbers of 10 or more in a Volume `stat` count up on scroll.
+- **Security:** edit `security`: `note` (line under the heading), the seven `items` (each with a `visual`), the text inside the visuals in `security.visuals`, and `autoAdvanceMs`.
+- **Ownership:** edit `ownership` (heading, paragraph, closing line and the phone thread in `ownership.visual`).
+- **FAQ:** edit `faq.tabs` (General, Security, Integration), each with its questions (`q`) and answers (`a`).
+- **Closing line and demo form:** edit `closing.line` and `demo`.
+- **Footer:** edit `footer.columns`. Add a Legal column there once Impressum or Privacy pages exist.
+- **Essay page:** edit `content/why-agentic-trading.ts`. **Solution pages:** edit `content/solutions.ts`.
 
 Keep the quotes and commas as they are. If the site fails to build after an edit, a missing quote or comma is the usual cause.
 
-**Share image:** replace `public/og-image.png` (1200×630 px). The current one is a placeholder.
+**Share image:** `public/og-image.png` (1200×630 px). Replace it with your own if you like.
 
 ## Run it locally
 
@@ -72,38 +70,35 @@ app/
   page.tsx          Puts the sections together in order
   globals.css       Base styles and focus outlines
 components/
-  Header.tsx        Sticky header: logo, menu links (active one highlighted), mobile menu, "Request a demo"
-  Hero.tsx          Centered hero: headline, rotating-verb line, buttons, chat card below
-  HeroPrompts.tsx   Faint floating prompts at the hero's edges
-  RotatingVerb.tsx  Rotating verb in the hero line (trade → invest → hedge)
-  EssayTeaser.tsx   Essay teaser below the hero
-  CountUp.tsx       Counting numbers (Volume cards, solution pages)
-  solutions/InTheirWords.tsx  Prompt bubbles with "Plan approved ✓" chips
-  solutions/NumberBand.tsx  Large counting number + explanation
+  Header.tsx        Sticky header: ZINK logo, Products and Solutions dropdowns, links, mobile menu, "Request a demo"
+  Hero.tsx          Hero: eyebrow, headline with rotating verb, buttons, chat on an ImagePanel, marquee
+  Marquee.tsx       Slow scrolling example commands (pause on hover or with the button)
+  RotatingVerb.tsx  Rotating verb in the headline (trade → invest → hedge)
+  ChatDemo.tsx      The chat (typing → plan → approval loop); in the hero also "Try:" chips, a real input and an Approve button
+  Solutions.tsx     Solutions tabs: headline, counting number, text, link, and a mini visual
+  Products.tsx      Agent, Controls and Audit rows with their visuals
+  Flow.tsx          "How it works" diagram: your app → ZINK → your systems, with travelling dots
+  EssayTeaser.tsx   Essay teaser above Volume
   Volume.tsx        "One sentence, months of orders" cards with counting numbers
-  Flow.tsx          "How it works" diagram: your app → Probe Route → your systems, with travelling dots
-  ImagePanel.tsx    Rounded frame with the soft sky gradient and grain (hero chat, diagram, ownership phone)
-  FadeCard.tsx      Shared card shell: fade-up stagger on scroll (Volume)
-  Security.tsx      Featured flow card + six security cards
-  SecurityVisuals.tsx  Small looping animation on each security card
-  motion/           Shared animation helper (looping steps)
-  Solutions.tsx     Three audience cards: label, headline, counting number, link
-  Ownership.tsx     "Your users never leave your app" section with the phone visual
-  Faq.tsx           Questions accordion (first one open on load; each opens and closes on its own); used on both pages
-  agentic/Pillars.tsx  The three alternating pillars on /agentic-trading
-  agentic/HeroVisual.tsx  Dark hero card: plan card + shield check
-  agentic/DecisionFlow.tsx  Pillar 2 flowchart: request → check limits → three branches
-  agentic/DarkLog.tsx  Dark log-lines card in the closing section
-  Demo.tsx          "See it in action" section
+  Security.tsx      Feature list with a large visual (desktop) or accordion (mobile)
+  SecurityVisuals.tsx  The small animations used in the Security section
+  Ownership.tsx     "Your users never leave your app" with the phone visual
+  Faq.tsx           Questions in tabs; first question in each tab open on load; used on both pages
+  Demo.tsx          Closing line + "See it in action" with the form
   DemoForm.tsx      Demo form (opens the visitor's email app for now)
-  ui.ts             Shared button styles and the card styles used by Volume
-  SectionHeader.tsx Eyebrow, heading and intro used by each section
-  Reveal.tsx        Fade-up when a section scrolls into view
-  ChatDemo.tsx      The animated chat (typing → plan → approval loop); in the hero also "Try:" chips, a real input and an Approve button
+  Footer.tsx        Link columns, logo, tagline, copyright with the current year
+  ImagePanel.tsx    Rounded frame with the tint-to-page gradient and grain; white cards sit on it
+  SectionHeader.tsx Eyebrow, heading and line used by each section
   PlanCard.tsx      "Proposed plan" box
-  StatusChip.tsx    Active / Awaiting approval / Paused / Blocked / Approved
-  Footer.tsx        Name, tagline, section links, demo link, copyright
-  icons.tsx         Shield, arrow and menu icons
+  StatusChip.tsx, Badge.tsx  Status badges (Active, Approved, Needs approval, Blocked, Paused…)
+  CountUp.tsx       Counting numbers
+  FadeCard.tsx      Card shell for Volume
+  useTabs.ts        Keyboard support for tabs
+  Reveal.tsx        Plain wrapper (content is always visible)
+  motion/           Shared animation helper (looping steps)
+  solutions/, agentic/  Parts of the solution pages and the /agentic-trading page
+  ui.ts             Shared button, card, section and heading styles
+  icons.tsx         Arrow, shield and menu icons
   useReducedMotionSafe.ts  Reads the visitor's "reduce motion" setting
 content/
   agentic-trading.ts  ← text for the /agentic-trading page
@@ -119,9 +114,9 @@ next.config.ts      Build settings + the X-Robots-Tag noindex header
 
 ## Behaviour notes
 
-- **Design:** light theme, Geist and Geist Mono fonts, near-black text. Blue (#2563EB) is the brand accent: buttons, links, eyebrows, the rotating headline verb, active menu link and focus rings. Green, amber, red and grey are used only as status colours (green = active/approved/within limits, amber = awaiting, red = blocked/rejected, grey = paused). All colours are in `tailwind.config.ts`.
-- **Animations:** animated cards (security visuals, Volume and Solutions numbers, the ownership phone) show their finished state by default, so the page never looks empty in a screenshot or when printed. They animate only once they scroll into view, and the looping ones pause while off-screen.
-- **Reduced motion:** visitors who turn on "reduce motion" in their device settings see the first chat example already approved, the hero verb fixed on "trade", the "How it works" diagram with the dots standing still, every security animation in its finished state, and no scroll fade-ins.
+- **Design:** warm off-white page (#F4F2EC), white cards with a warm border, ink #0E1A14, Geist and Geist Mono fonts. Deep green (#0F5132, hover #0B3F27, tint #DCE8E0) is the primary colour: buttons, links, eyebrows, highlighted words, numbers and focus rings. Status badges: tint + green = Active / Approved / Within limits, amber = Needs approval / Confirm / Waiting, red = Blocked, grey = Paused / Closed. All colours are in `tailwind.config.ts`.
+- **Animations:** every animated visual shows its finished state by default (server render, screenshots, print, reduced motion) and animates only once it scrolls into view. The Security list moves on every 5 seconds until the visitor interacts.
+- **Reduced motion:** visitors who turn on "reduce motion" see the first chat example already approved, the hero verb fixed on "trade", the marquee as a static row, the diagram dots standing still, every visual in its finished state, and no auto-advance in Security.
 - **Demo form:** there's no backend yet. Submitting opens the visitor's email app with their details filled in, addressed to `DEMO_EMAIL`, then shows a confirmation. `TODO`s in `content/site.ts` and `components/DemoForm.tsx` mark where to plug in a real form service.
 - No analytics or tracking is included.
 

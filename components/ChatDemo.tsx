@@ -58,7 +58,8 @@ class Cancelled extends Error {}
  */
 export default function ChatDemo({ interactive = false }: { interactive?: boolean }) {
   const reduceMotion = useReducedMotionSafe();
-  const [s, setS] = useState<State>(EMPTY);
+  // Starts on the finished first example, so the server render, screenshots and print never show an empty card
+  const [s, setS] = useState<State>(STATIC_DONE);
   const [input, setInput] = useState(""); // text in the input box (typed by the script or the visitor)
   const [focused, setFocused] = useState(false);
   const runId = useRef(0); // bumping it cancels whatever is playing
@@ -144,13 +145,13 @@ export default function ChatDemo({ interactive = false }: { interactive?: boolea
     if (reduceMotion === null) return;
     const run = startRun();
     setInput("");
-    if (reduceMotion) {
-      setS((p) => ({ ...STATIC_DONE, key: p.key + 1 }));
-      return;
-    }
+    // Show the finished first example (unchanged if it's already on screen)
+    setS((p) => (p.mode === "auto" && p.counter === 0 && p.status === "approved" ? p : { ...STATIC_DONE, key: p.key + 1 }));
+    if (reduceMotion) return;
     (async () => {
       try {
-        for (let index = 0; ; index = (index + 1) % chatExamples.length) {
+        await run.sleep(HOLD);
+        for (let index = 1; ; index = (index + 1) % chatExamples.length) {
           const ex = chatExamples[index];
           await play(run, { prompt: ex.prompt, card: cardFor(ex), mode: "auto", counter: index, type: true, autoApprove: true, instant: false });
           await run.sleep(HOLD);
@@ -415,7 +416,7 @@ export default function ChatDemo({ interactive = false }: { interactive?: boolea
             key={ex.prompt}
             type="button"
             onClick={() => onSample(ex)}
-            className="rounded-pill border border-line bg-bg px-3 py-1.5 text-left text-[13px] text-ink transition-colors hover:border-accent hover:text-accent"
+            className="rounded-pill border border-line bg-surface px-3 py-1.5 text-left text-[13px] text-ink transition-colors hover:border-accent hover:text-accent"
           >
             {ex.prompt}
           </button>

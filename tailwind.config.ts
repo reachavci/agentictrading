@@ -66,6 +66,7 @@ const config: Config = {
       },
       keyframes: {
         blink: { "0%, 49%": { opacity: "1" }, "50%, 100%": { opacity: "0" } },
+        fadein: { from: { opacity: "0", transform: "translateY(3px)" }, to: { opacity: "1", transform: "none" } },
         marquee: { from: { transform: "translateX(0)" }, to: { transform: "translateX(-50%)" } },
         pulse: { "0%": { boxShadow: "0 0 0 0 rgba(30,122,76,0.45)" }, "70%, 100%": { boxShadow: "0 0 0 6px rgba(30,122,76,0)" } },
         // Dot travelling along a connector (flow diagram)

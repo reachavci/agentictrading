@@ -1,10 +1,11 @@
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
+import Solutions from "@/components/Solutions";
+import Products from "@/components/Products";
 import Flow from "@/components/Flow";
 import EssayTeaser from "@/components/EssayTeaser";
 import Volume from "@/components/Volume";
 import Security from "@/components/Security";
-import Solutions from "@/components/Solutions";
 import Ownership from "@/components/Ownership";
 import Faq from "@/components/Faq";
 import Demo from "@/components/Demo";
@@ -16,11 +17,12 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
+        <Solutions />
+        <Products />
         <Flow />
         <EssayTeaser />
         <Volume />
         <Security />
-        <Solutions />
         <Ownership />
         <Faq />
         <Demo />

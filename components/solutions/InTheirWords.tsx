@@ -33,7 +33,7 @@ export default function InTheirWords({ prompts }: { prompts: string[] }) {
   const fade = (on: boolean) => `motion-safe:transition-[opacity,transform] motion-safe:duration-500 motion-safe:ease-out ${on ? "translate-y-0 opacity-100" : "translate-y-1.5 opacity-0"}`;
 
   return (
-    <ol ref={ref} className="mx-auto flex max-w-[720px] flex-col gap-5 rounded-panel bg-surface p-5 sm:p-10">
+    <ol ref={ref} className="mx-auto flex max-w-[720px] flex-col gap-5 rounded-panel border border-line bg-surface shadow-card p-5 sm:p-10">
       {prompts.map((prompt, i) => (
         <li key={prompt} className="flex flex-col items-end gap-2">
           <p className={`max-w-[88%] rounded-[16px_16px_4px_16px] bg-ink px-4 py-3 text-[15px] leading-relaxed text-white ${fade(all || shown > i * 2)}`}>

@@ -33,7 +33,7 @@ export default function DemoForm() {
 
   if (sent) {
     return (
-      <div role="status" className="rounded-panel bg-surface p-6 sm:p-8">
+      <div role="status" className="rounded-panel border border-line bg-surface shadow-card p-6 sm:p-8">
         <p className="text-lg font-semibold tracking-[-0.02em] text-ink">{demo.confirmTitle}</p>
         <p className="mt-2 text-[15px] leading-relaxed text-ink-secondary">{demo.confirmText}</p>
         <p className="mt-4 text-sm text-ink-muted">
@@ -45,7 +45,7 @@ export default function DemoForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="rounded-panel bg-surface p-6 sm:p-8">
+    <form onSubmit={onSubmit} className="rounded-panel border border-line bg-surface shadow-card p-6 sm:p-8">
       <div className="grid gap-4 sm:grid-cols-2">
         {FIELDS.map(({ key, type, autoComplete }) => (
           <div key={key} className="flex flex-col gap-1.5">
@@ -59,7 +59,7 @@ export default function DemoForm() {
               required
               autoComplete={autoComplete}
               placeholder={demo.fields[key].placeholder}
-              className="h-12 rounded-input border border-line bg-bg px-4 text-[15px] text-ink placeholder:text-ink-muted focus-visible:border-accent"
+              className="h-12 rounded-input border border-line bg-surface px-4 text-[15px] text-ink placeholder:text-ink-muted focus-visible:border-accent"
             />
           </div>
         ))}

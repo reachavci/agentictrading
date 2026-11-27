@@ -1,45 +1,123 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { SITE_NAME, header } from "@/content/site";
-import { CloseIcon, MenuIcon, ShieldCheckIcon } from "./icons";
+import { useEffect, useId, useRef, useState } from "react";
+import { SITE_NAME, header, type NavEntry, type NavLink } from "@/content/site";
+import { CloseIcon, MenuIcon } from "./icons";
 import { primaryButton } from "./ui";
 
-/** "/#security" → "#security" */
-const hashOf = (href: string) => href.slice(href.indexOf("#"));
+/** The ZINK wordmark: text with slightly wide letter-spacing. */
+export function Logo({ className = "" }: { className?: string }) {
+  return <span className={`font-semibold tracking-[0.14em] text-ink ${className}`}>{SITE_NAME}</span>;
+}
+
+function Chevron({ open }: { open: boolean }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 16 16" className={`h-3.5 w-3.5 transition-transform duration-200 ${open ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+      <path d="M4 6l4 4 4-4" />
+    </svg>
+  );
+}
+
+/**
+ * Desktop dropdown (disclosure pattern): the button toggles a list of links.
+ * Enter/Space/Down open it, Escape closes it and returns focus, Up/Down move between links,
+ * and it closes when focus or the mouse leaves.
+ */
+function Dropdown({ label, items }: { label: string; items: NavLink[] }) {
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  const wrap = useRef<HTMLLIElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
+  const links = useRef<(HTMLAnchorElement | null)[]>([]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent) => {
+      if (!wrap.current?.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("mousedown", onDown);
+    return () => document.removeEventListener("mousedown", onDown);
+  }, [open]);
+
+  const focusLink = (i: number) => links.current[(i + items.length) % items.length]?.focus();
+
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "Escape" && open) {
+      e.preventDefault();
+      setOpen(false);
+      button.current?.focus();
+      return;
+    }
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      const current = links.current.findIndex((l) => l === document.activeElement);
+      if (!open) {
+        setOpen(true);
+        requestAnimationFrame(() => focusLink(e.key === "ArrowDown" ? 0 : items.length - 1));
+      } else {
+        focusLink(current === -1 ? 0 : current + (e.key === "ArrowDown" ? 1 : -1));
+      }
+    }
+  };
+
+  return (
+    <li
+      ref={wrap}
+      className="relative"
+      onKeyDown={onKeyDown}
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+      onBlur={(e) => {
+        if (!wrap.current?.contains(e.relatedTarget as Node)) setOpen(false);
+      }}
+    >
+      <button
+        ref={button}
+        type="button"
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={() => setOpen((o) => !o)}
+        className={`flex items-center gap-1 rounded-md py-2 text-[15px] font-medium transition-colors ${open ? "text-ink" : "text-ink-secondary hover:text-ink"}`}
+      >
+        {label}
+        <Chevron open={open} />
+      </button>
+      {/* pt-2 keeps the hover area continuous between the button and the panel */}
+      <div id={id} hidden={!open} className="absolute left-1/2 top-full z-40 -translate-x-1/2 pt-2">
+        <ul className="min-w-[220px] rounded-card border border-line bg-surface p-2 shadow-[0_16px_40px_-16px_rgba(14,26,20,0.25)]">
+          {items.map((item, i) => (
+            <li key={item.href}>
+              <a
+                ref={(el) => {
+                  links.current[i] = el;
+                }}
+                href={item.href}
+                onClick={() => setOpen(false)}
+                className="block rounded-[10px] px-3 py-2.5 text-[15px] font-medium text-ink transition-colors hover:bg-bg"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </li>
+  );
+}
+
+const isGroup = (e: NavEntry): e is { label: string; items: NavLink[] } => "items" in e;
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState<string | null>(null);
 
-  // Blur + hairline once the page is scrolled
+  // Hairline + blur once the page is scrolled
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  // Highlight the menu link whose section is in the middle of the screen.
-  // Links look like "/#security"; on pages without that section, nothing is highlighted.
-  useEffect(() => {
-    const sections = header.nav
-      .map((l) => document.getElementById(hashOf(l.href).slice(1)))
-      .filter((el): el is HTMLElement => el !== null);
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          const id = `#${e.target.id}`;
-          if (e.isIntersecting) setActive(id);
-          else setActive((prev) => (prev === id ? null : prev));
-        }
-      },
-      { rootMargin: "-45% 0px -50% 0px" },
-    );
-    sections.forEach((s) => observer.observe(s));
-    return () => observer.disconnect();
   }, []);
 
   // Close the mobile menu with Escape
@@ -53,48 +131,37 @@ export default function Header() {
   const solid = scrolled || open;
 
   return (
-    <header
-      className={`sticky top-0 z-30 border-b transition-colors duration-200 ${
-        solid ? "border-line bg-bg/85 backdrop-blur-md" : "border-transparent bg-bg"
-      }`}
-    >
-      <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-3 px-5 max-[359px]:px-4 sm:px-8">
-        <Link href="/" className="flex shrink-0 items-center gap-2 rounded-md text-[17px] font-semibold tracking-[-0.02em] text-ink max-[359px]:gap-1.5 max-[359px]:text-[15px]">
-          <ShieldCheckIcon className="h-[22px] w-[22px] max-[359px]:h-5 max-[359px]:w-5" />
-          <span>{SITE_NAME}</span>
+    <header className={`sticky top-0 z-30 border-b transition-colors duration-200 ${solid ? "border-line bg-bg/90 backdrop-blur-md" : "border-transparent bg-bg"}`}>
+      <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-3 px-5 sm:px-8">
+        <Link href="/" aria-label={`${SITE_NAME} home`} className="shrink-0 rounded-md text-[19px]">
+          <Logo />
         </Link>
 
-        <div className="flex items-center gap-2 max-[359px]:gap-1 md:gap-8">
-          {/* Desktop links */}
-          <nav aria-label="Main" className="hidden md:block">
-            <ul className="flex items-center gap-7">
-              {header.nav.map((link) => {
-                const isActive = active === hashOf(link.href);
-                return (
-                  <li key={link.href}>
-                    <a
-                      href={link.href}
-                      aria-current={isActive ? "location" : undefined}
-                      className={`rounded-md text-sm font-medium transition-colors ${
-                        isActive ? "text-accent" : "text-ink-muted hover:text-ink"
-                      }`}
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-          </nav>
+        {/* Desktop menu */}
+        <nav aria-label="Main" className="hidden lg:block">
+          <ul className="flex items-center gap-8">
+            {header.nav.map((entry) =>
+              isGroup(entry) ? (
+                <Dropdown key={entry.label} label={entry.label} items={entry.items} />
+              ) : (
+                <li key={entry.href}>
+                  <a href={entry.href} className="rounded-md py-2 text-[15px] font-medium text-ink-secondary transition-colors hover:text-ink">
+                    {entry.label}
+                  </a>
+                </li>
+              ),
+            )}
+          </ul>
+        </nav>
 
-          <a href={header.ctaHref} className={`${primaryButton} h-10 whitespace-nowrap px-4 text-sm max-[359px]:px-3 max-[359px]:text-[13px]`}>
+        <div className="flex items-center gap-2">
+          <a href={header.ctaHref} className={`${primaryButton} h-10 whitespace-nowrap px-4 text-sm sm:px-5 sm:text-[15px]`}>
             {header.ctaLabel}
           </a>
-
           {/* Mobile menu button */}
           <button
             type="button"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-pill text-ink hover:bg-surface max-[359px]:w-9 md:hidden"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-pill text-ink hover:bg-surface lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={header.menuLabel}
@@ -105,28 +172,31 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Mobile menu panel */}
-      <nav
-        id="mobile-menu"
-        aria-label="Main"
-        hidden={!open}
-        className="border-t border-line bg-bg md:hidden"
-      >
-        <ul className="mx-auto max-w-[1200px] px-5 py-2 sm:px-8">
-          {header.nav.map((link) => (
-            <li key={link.href}>
-              <a
-                href={link.href}
-                onClick={() => setOpen(false)}
-                aria-current={active === hashOf(link.href) ? "location" : undefined}
-                className={`block rounded-md py-3 text-base font-medium ${
-                  active === hashOf(link.href) ? "text-accent" : "text-ink-secondary"
-                }`}
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
+      {/* Mobile menu: simple full-width list */}
+      <nav id="mobile-menu" aria-label="Main" hidden={!open} className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line bg-bg lg:hidden">
+        <ul className="mx-auto max-w-[1200px] px-5 py-4 sm:px-8">
+          {header.nav.map((entry) =>
+            isGroup(entry) ? (
+              <li key={entry.label} className="border-b border-line py-3">
+                <p className="pb-1 font-mono text-xs font-medium uppercase tracking-[0.14em] text-ink-muted">{entry.label}</p>
+                <ul>
+                  {entry.items.map((item) => (
+                    <li key={item.href}>
+                      <a href={item.href} onClick={() => setOpen(false)} className="block rounded-md py-2.5 text-[17px] font-medium text-ink">
+                        {item.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ) : (
+              <li key={entry.href} className="border-b border-line">
+                <a href={entry.href} onClick={() => setOpen(false)} className="block rounded-md py-4 text-[17px] font-medium text-ink">
+                  {entry.label}
+                </a>
+              </li>
+            ),
+          )}
         </ul>
       </nav>
     </header>

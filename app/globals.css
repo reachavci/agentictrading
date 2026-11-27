@@ -8,7 +8,7 @@
     -webkit-text-size-adjust: 100%;
   }
   body {
-    @apply bg-bg font-sans text-ink antialiased;
+    @apply bg-bg font-sans text-[17px] leading-[1.6] text-ink antialiased sm:text-[18px];
     font-feature-settings: "ss01", "cv11";
   }
   h1,
@@ -25,13 +25,5 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-}
-
-/* Printing: show sections that fade in on scroll, even if they were never scrolled to */
-@media print {
-  [data-reveal] {
-    opacity: 1 !important;
-    transform: none !important;
   }
 }

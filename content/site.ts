@@ -5,7 +5,7 @@
 
 // ── Company name ────────────────────────────────────────────────
 // Change this one line to rename the company everywhere on the site.
-export const SITE_NAME = "Probe Route";
+export const SITE_NAME = "ZINK"; // always in capitals
 
 // ── Demo requests ───────────────────────────────────────────────
 // Where demo requests go. The form opens the visitor's email app addressed here.
@@ -30,37 +30,62 @@ export const seo = {
 };
 
 // ── Header ──────────────────────────────────────────────────────
+// Menu: an entry with `items` opens a dropdown; an entry with `href` is a plain link.
+export type NavLink = { label: string; href: string };
+export type NavEntry = NavLink | { label: string; items: NavLink[] };
+
 export const header = {
   ctaLabel: "Request a demo",
   ctaHref: "/#demo",
   menuLabel: "Menu",
-  // Menu links; each goes to a section of the homepage (works from any page).
   nav: [
-    { label: "Product", href: "/#flow" },
+    {
+      label: "Products",
+      items: [
+        { label: "Agent", href: "/#agent" },
+        { label: "Controls", href: "/#controls" },
+        { label: "Audit", href: "/#audit" },
+      ],
+    },
+    {
+      label: "Solutions",
+      items: [
+        { label: "Brokers", href: "/solutions/brokers" },
+        { label: "Crypto exchanges", href: "/solutions/crypto-exchanges" },
+        { label: "Fintechs and banks", href: "/solutions/fintechs-and-banks" },
+      ],
+    },
     { label: "Security", href: "/#security" },
-    { label: "Solutions", href: "/#solutions" },
     { label: "FAQ", href: "/#faq" },
-  ],
+  ] as NavEntry[],
 };
 
 // ── Hero ────────────────────────────────────────────────────────
 export const hero = {
-  title: "Agentic trading infrastructure for your platform",
-  // Large line: "Let your users [verb] by chat and voice". The verb rotates in brand blue.
+  eyebrow: "Agentic trading infrastructure for brokers, exchanges and fintechs",
+  // H1: "Let your users [verb] by chat and voice". The verb rotates in the primary green.
   // Screen readers and search engines read `verbsReadable` in place of the rotating verb.
-  sublineStart: "Let your users",
-  sublineVerbs: ["trade", "invest", "hedge"],
+  titleStart: "Let your users",
+  titleVerbs: ["trade", "invest", "hedge"],
   verbsReadable: "trade, invest and hedge",
-  sublineEnd: "by chat and voice",
-  // Faint prompts floating at the left and right edges of the hero (wide screens only)
-  floatingPrompts: {
-    left: ["Buy $200 of SOL", "Stop-loss on NVDA at -8%", "Every Friday: $100 BTC"],
-    right: ["Hedge if EUR/USD < 1.05", "Rebalance to 60/40", "Take profit on ETH at +30%"],
-  },
-  chatLabel: "Agent",
+  titleEnd: "by chat and voice",
+  sub: `They say what they want. ${SITE_NAME} plans it, asks for approval and runs it within their limits, inside your app.`,
   ctaLabel: "Request a demo",
   secondaryCtaLabel: "Why agentic trading", // arrow is added automatically
   secondaryCtaHref: "/why-agentic-trading",
+  // Slow scrolling row of example commands under the chat panel (pauses on hover)
+  marquee: [
+    "Buy $200 of Nvidia every Friday",
+    "If EUR/USD drops below 1.05, move 30% of my cash to USDT",
+    "Sell half my Tesla if it falls 10%",
+    "Rebalance to 60/40",
+    "Every Friday, $100 of BTC",
+    "Take profit on ETH at +30%",
+  ],
+  marqueeLabel: "Example commands", // for screen readers
+  marqueePause: "Pause the example commands", // button label for screen readers
+  marqueePlay: "Play the example commands",
+  chatLabel: "Agent",
   statusAwaiting: "Awaiting approval",
   statusApproved: "Approved ✓",
   planTitle: "Proposed plan",
@@ -148,7 +173,7 @@ export const chatExamples: ChatExample[] = [
   },
 ];
 
-// ── Essay teaser (under the hero) ──────────────────────────────
+// ── Essay teaser (above Volume) ─────────────────────────────────
 export const essayTeaser = {
   title: "Your users plan more trades than they place",
   text: "They want to buy every month, sell if the price drops, or move into dollars if their currency slips. The plans get lost when it's time to act. Agents turn them into orders, and into steadier volume for your platform.",
@@ -172,7 +197,7 @@ export const volume = {
 };
 
 // ── How it works: architecture diagram (under the hero) ──────────
-// Three boxes left to right: your app → Probe Route → your systems. Rows with a `status` show it as a chip
+// Three boxes left to right: your app → ZINK → your systems. Rows with a `status` show it as a chip
 // ("approved" = green, "info" = grey).
 export const flow = {
   eyebrow: "How it works",
@@ -191,7 +216,7 @@ export const flow = {
     label: "Your systems",
     rows: [
       { label: "Order system", status: "→ Order sent", tone: "approved" },
-      { label: "Balances & positions", status: "read-only", tone: "info" },
+      { label: "Balances and positions", status: "read-only", tone: "info" },
       { label: "Audit log" },
     ],
   },
@@ -207,25 +232,23 @@ export type FlowRow = { label: string; status?: string; tone?: "approved" | "inf
 
 
 // ── Security ────────────────────────────────────────────────────
-// visual must be one of: "data", "autonomy", "limits", "alert", "record", "stop"
-export type SecurityVisual = "data" | "autonomy" | "limits" | "alert" | "record" | "stop";
+// Feature list: items on the left, one large visual on the right that follows the selected item.
+// visual must be one of: "withdraw", "data", "autonomy", "limits", "alert", "record", "stop"
+export type SecurityVisual = "withdraw" | "data" | "autonomy" | "limits" | "alert" | "record" | "stop";
 
 export const security = {
   eyebrow: "Security",
-  // Text link under the security cards (arrow is added automatically)
+  title: "Agents only do what your users ask",
+  note: "Safety rules run separately from AI, so no instruction can switch them off.", // line under the heading
+  // Text link under the list (arrow is added automatically)
   linkLabel: "See how control works",
   linkHref: "/agentic-trading",
-  title: "Agents only do what your users ask",
-  note: "Safety rules run separately from AI, so no instruction can switch them off.", // shown beside the heading
-  // Wide card above the six security cards
-  featured: {
-    title: "Agents can't move money out",
-    text: "They trade inside the account. Withdrawals and transfers never run from a chat.",
-    prompt: "Withdraw $1,000 to a new account", // chat line in the visual
-    blocked: "Blocked", // red chip after it
-  },
-  // Text used in the small looping animations on the cards
+  autoAdvanceMs: 5000, // the selected item moves on every 5 seconds until the visitor interacts
+  // Text used in the visuals
   visuals: {
+    // "Agents can't move money out"
+    withdrawPrompt: "Withdraw $1,000 to a new account",
+    withdrawBlocked: "Blocked",
     // "AI can't change the data": a read-only balance; an attempted edit is rejected
     balance: "Balance $12,400",
     readOnly: "Read-only",
@@ -233,7 +256,7 @@ export const security = {
     rejected: "Rejected",
     // "More autonomy, more checks": a small order runs, a larger one needs approval
     smallOrder: "$50 order",
-    withinLimits: "✓ Within limits",
+    withinLimits: "Within limits ✓",
     largeOrder: "$5,000 order",
     needsApproval: "Needs approval",
     limitCap: "$2,000 / month",
@@ -247,6 +270,7 @@ export const security = {
     toggleOff: "Paused",
   },
   items: [
+    { visual: "withdraw", title: "Agents can't move money out", text: "They trade inside the account. Withdrawals and transfers never run from a chat." },
     { visual: "data", title: "AI can't change the data", text: "Balances, positions and limits live in our system. AI can read them, never change them." },
     { visual: "autonomy", title: "More autonomy, more checks", text: "Routine actions within an approved plan run on their own. Anything larger or unusual goes back to the user." },
     { visual: "limits", title: "Limits users set", text: "Budgets, assets and frequency caps agents can't exceed." },
@@ -256,13 +280,25 @@ export const security = {
   ] satisfies { visual: SecurityVisual; title: string; text: string }[],
 };
 
-// ── Solutions ───────────────────────────────────────────────────
+// ── Solutions (tabs) ────────────────────────────────────────────
+// Each tab: label, headline, a big number (counts up when shown), one line, a link to its page,
+// and a small visual (chat message → plan card → status badge).
+export type BadgeTone = "active" | "awaiting" | "blocked" | "paused";
+export type SolutionItem = {
+  label: string;
+  headline: string;
+  number: { value: number; suffix?: string; label: string };
+  text: string;
+  href: string;
+  visual: { prompt: string; plan: PlanRow[]; status: string; tone: BadgeTone };
+};
+
 export const solutions = {
   eyebrow: "Solutions",
-  title: "Add agentic trading to your platform",
-  text: "One layer for every platform that moves money.",
-  linkLabel: "Learn more", // shown at the bottom of each card; arrow is added automatically
-  // Each card: small label, headline, a big number that counts up on scroll, one line, and a link.
+  title: "Built for platforms that move money",
+  text: "One layer for brokers, exchanges and fintechs.",
+  linkLabel: "Learn more", // arrow is added automatically
+  planTitle: "Plan",
   items: [
     {
       label: "Brokers",
@@ -270,6 +306,16 @@ export const solutions = {
       number: { value: 40, label: "orders a year from one dividend plan" },
       text: "Stocks and ETFs by chat and voice, under your brand.",
       href: "/solutions/brokers",
+      visual: {
+        prompt: "Buy $200 of my dividend ETF every month",
+        plan: [
+          { label: "Action", value: "Buy dividend ETF · $200" },
+          { label: "Trigger", value: "Every month, market open" },
+          { label: "Limit", value: "Max $200 / month" },
+        ],
+        status: "Active",
+        tone: "active",
+      },
     },
     {
       label: "Crypto exchanges",
@@ -277,6 +323,16 @@ export const solutions = {
       number: { value: 30, suffix: "+", label: "orders a month from one rule" },
       text: "Agents watch the market day and night, within each user's limits.",
       href: "/solutions/crypto-exchanges",
+      visual: {
+        prompt: "If BTC drops 5% overnight, buy $300",
+        plan: [
+          { label: "Action", value: "Buy BTC · $300" },
+          { label: "Trigger", value: "BTC down 5% overnight" },
+          { label: "Limit", value: "Once · expires in 30 days" },
+        ],
+        status: "Watching 24/7",
+        tone: "active",
+      },
     },
     {
       label: "Fintechs and banks",
@@ -284,8 +340,77 @@ export const solutions = {
       number: { value: 700, label: "small investments a year from round-ups" },
       text: "Saving and investing that happen inside your app.",
       href: "/solutions/fintechs-and-banks",
+      visual: {
+        prompt: "Round up my purchases and invest them",
+        plan: [
+          { label: "Action", value: "Invest round-ups" },
+          { label: "Trigger", value: "Every card purchase" },
+          { label: "Limit", value: "Max $50 / week" },
+        ],
+        status: "Active",
+        tone: "active",
+      },
     },
-  ] as { label: string; headline: string; number: { value: number; suffix?: string; label: string }; text: string; href: string }[],
+  ] as SolutionItem[],
+};
+
+// ── Products (three alternating rows) ───────────────────────────
+export const products = {
+  eyebrow: "Products",
+  title: "Everything an agent needs to trade safely",
+  text: "Use them together. All three run inside your platform.",
+  agent: {
+    id: "agent",
+    name: `${SITE_NAME} Agent`,
+    headline: "Trading by chat and voice",
+    text: "Users ask about markets and their portfolio, and set up orders in plain words. The agent builds a plan and waits for approval.",
+    // Visual: a voice message from the user, the agent's reply, then the plan card
+    visual: {
+      voicePrompt: "Buy $200 of Nvidia every Friday",
+      voiceLabel: "Voice message", // for screen readers
+      agentReply: "Here's the plan. Approve it to start.",
+      planTitle: "Proposed plan",
+      plan: [
+        { label: "Action", value: "Buy NVDA · $200" },
+        { label: "Trigger", value: "Every Friday, market open" },
+        { label: "Limit", value: "Max $1,000 / month" },
+      ],
+      awaiting: "Awaiting approval",
+      approved: "Approved ✓",
+    },
+  },
+  controls: {
+    id: "controls",
+    name: `${SITE_NAME} Controls`,
+    headline: "Limits, approvals and one tap to stop",
+    text: "Users set budgets and limits. Routine actions run on their own, anything unusual comes back for approval.",
+    visual: {
+      title: "Plans",
+      plans: [
+        { name: "Weekly Nvidia buy", amount: "$200", status: "Active", tone: "active" },
+        { name: "BTC dip buy", amount: "$300", status: "Waiting", tone: "awaiting" },
+        { name: "Sell TSLA", amount: "$25,000", status: "Needs approval", tone: "awaiting" },
+        { name: "Withdraw $1,000", amount: "", status: "Blocked", tone: "blocked" },
+      ] as { name: string; amount: string; status: string; tone: BadgeTone }[],
+      pauseAll: "Pause all agents",
+    },
+  },
+  audit: {
+    id: "audit",
+    name: `${SITE_NAME} Audit`,
+    headline: "Every action on the record",
+    text: "Who asked, what the agent planned, who approved and what was sent. Every step is logged as evidence if a trade is ever disputed.",
+    visual: {
+      title: "Audit log",
+      rows: [
+        { time: "11:02:14", event: "User asked", detail: '"Sell half my Tesla if it falls 10%"' },
+        { time: "11:02:15", event: "Agent planned", detail: "Sell 50% TSLA if −10%" },
+        { time: "11:02:31", event: "User approved", detail: "in app" },
+        { time: "Tue 09:41", event: "Rules check", detail: "Within limits ✓" },
+        { time: "Tue 09:41", event: "Order sent", detail: "Filled" },
+      ],
+    },
+  },
 };
 
 // ── Status chips ────────────────────────────────────────────────
@@ -300,16 +425,35 @@ export const statusLabels: Record<AgentStatus, string> = {
 };
 
 // ── Footer ──────────────────────────────────────────────────────
+// Link columns. Add a "Legal" column here once Impressum or Privacy pages exist.
 export const footer = {
   tagline: "Agentic trading infrastructure",
-  // Footer links; "Request a demo" is added after these automatically.
-  nav: [
-    { label: "Product", href: "/#flow" },
-    { label: "Security", href: "/#security" },
-    { label: "Solutions", href: "/#solutions" },
-    { label: "FAQ", href: "/#faq" },
+  columns: [
+    {
+      title: "Product",
+      links: [
+        { label: "Agent", href: "/#agent" },
+        { label: "Controls", href: "/#controls" },
+        { label: "Audit", href: "/#audit" },
+      ],
+    },
+    {
+      title: "Solutions",
+      links: [
+        { label: "Brokers", href: "/solutions/brokers" },
+        { label: "Crypto exchanges", href: "/solutions/crypto-exchanges" },
+        { label: "Fintechs and banks", href: "/solutions/fintechs-and-banks" },
+      ],
+    },
+    {
+      title: "Company",
+      links: [
+        { label: "Why agentic trading", href: "/why-agentic-trading" },
+        { label: "Request a demo", href: "/#demo" },
+      ],
+    },
   ],
-  copyright: `© ${new Date().getFullYear()} ${SITE_NAME}`,
+  copyrightName: SITE_NAME, // "© <current year> ZINK"; the year is filled in automatically
 };
 
 // ── Ownership (after Solutions) ─────────────────────────────────
@@ -329,45 +473,65 @@ export const ownership = {
   },
 };
 
-// ── FAQ ─────────────────────────────────────────────────────────
+// ── FAQ (tabs) ──────────────────────────────────────────────────
+// In each tab, only the first question is open when the page loads.
+export type FaqItem = { q: string; a: string };
 export const faq = {
   eyebrow: "FAQ",
   title: "Questions",
-  // The first question is open when the page loads; only one can be open at a time.
-  items: [
+  tabs: [
     {
-      q: "What is agentic trading?",
-      a: "Agentic trading is when autonomous AI agents turn a user's intent into positions, without manual order entry, within limits the user approves. Powered by LLM reasoning, agents read market and on-chain data, build a plan toward the user's goal, execute it once approved, and monitor it until the goal is reached.",
+      label: "General",
+      items: [
+        {
+          q: "What is agentic trading?",
+          a: "Agentic trading is when autonomous AI agents turn a user's intent into positions, without manual order entry, within limits the user approves. Powered by LLM reasoning, agents read market and on-chain data, build a plan toward the user's goal, execute it once approved, and monitor it until the goal is reached.",
+        },
+        {
+          q: `What is ${SITE_NAME}?`,
+          a: `${SITE_NAME} is agentic trading infrastructure for brokers, exchanges and fintechs. It lets their users trade by chat and voice, with security built into every step.`,
+        },
+        {
+          q: "How is it different from a trading bot?",
+          a: "Bots act on their own signals. Our agents act on users' instructions: they build a plan, wait for approval, then execute and monitor it within the users' limits.",
+        },
+        {
+          q: "What can users ask the agent to do?",
+          a: "Ask about markets and their portfolio, and set up market and conditional orders, recurring buys, stop-losses, rebalancing and multi-step trades.",
+        },
+      ],
     },
     {
-      q: `What is ${SITE_NAME}?`,
-      a: `${SITE_NAME} is agentic trading infrastructure for brokers, exchanges and fintechs. It lets their users trade by chat and voice, with security built into every step.`,
+      label: "Security",
+      items: [
+        { q: "What if AI misunderstands?", a: "It asks when unsure. Users see the full plan before anything runs." },
+        {
+          q: "What stops an agent from going too far?",
+          a: "Every action is checked against the user's limits. Unusual amounts go back to the user for confirmation. Suspicious or out-of-limit actions are blocked and logged.",
+        },
+        { q: "Can users stop an agent?", a: "Yes. One tap pauses any agent, or all of them." },
+        {
+          q: "Can an agent move money out of an account?",
+          a: "No. Agents trade inside the account. Withdrawals and transfers never run from a chat, and that won't change.",
+        },
+      ],
     },
     {
-      q: "Who owns the customer relationship?",
-      a: "You do. Users sign up with you, talk to the agent in your app and approve plans on your screens. Orders run through your systems, and commissions stay with you.",
+      label: "Integration",
+      items: [
+        {
+          q: "Who owns the customer relationship?",
+          a: "You do. Users sign up with you, talk to the agent in your app and approve plans on your screens. Orders run through your systems, and commissions stay with you.",
+        },
+        { q: "Do our users need a new app?", a: `No. ${SITE_NAME} runs inside your app, under your name.` },
+      ],
     },
-    {
-      q: "How is it different from a trading bot?",
-      a: "Bots act on their own signals. Our agents act on users' instructions: they build a plan, wait for approval, then execute and monitor it within the users' limits.",
-    },
-    {
-      q: "What can users ask the agent to do?",
-      a: "Ask about markets and their portfolio, and set up market and conditional orders, recurring buys, stop-losses, rebalancing and multi-step trades.",
-    },
-    {
-      q: "What if AI misunderstands?",
-      a: "It asks when unsure. Users see the full plan before anything runs.",
-    },
-    {
-      q: "What stops an agent from going too far?",
-      a: "Every action is checked against the user's limits. Unusual amounts go back to the user for confirmation. Suspicious or out-of-limit actions are blocked and logged.",
-    },
-    {
-      q: "Can users stop an agent?",
-      a: "Yes. One tap pauses any agent, or all of them.",
-    },
-  ],
+  ] as { label: string; items: FaqItem[] }[],
+};
+
+// ── Closing line (before the demo form) ─────────────────────────
+export const closing = {
+  line: "Your users should trade the way they talk.",
 };
 
 // ── Request a demo ──────────────────────────────────────────────

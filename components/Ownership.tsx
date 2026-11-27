@@ -36,21 +36,21 @@ function Phone() {
 
   return (
     <div ref={ref} aria-hidden="true" className="flex flex-col items-center">
-      <div className="w-full max-w-[300px] rounded-[40px] border border-line-strong bg-bg p-3 shadow-[0_30px_60px_-30px_rgba(11,18,32,0.3)]">
-        <div className="flex h-[372px] flex-col overflow-hidden rounded-[30px] bg-surface">
+      <div className="w-full max-w-[300px] rounded-[40px] border border-line-strong bg-surface p-3 shadow-[0_30px_60px_-30px_rgba(14,26,20,0.3)]">
+        <div className="flex h-[372px] flex-col overflow-hidden rounded-[30px] bg-surface-sunken">
           {/* App bar */}
-          <div className="flex items-center justify-center border-b border-line bg-bg px-4 py-3">
+          <div className="flex items-center justify-center border-b border-line bg-surface px-4 py-3">
             <span className="text-sm font-semibold tracking-[-0.01em] text-ink">{v.appLabel}</span>
           </div>
           {/* Conversation, anchored to the bottom */}
           <div className="flex flex-1 flex-col justify-end gap-3 p-4">
-            <p className={`mr-auto max-w-[85%] rounded-[16px_16px_16px_4px] border border-line bg-bg px-3.5 py-2.5 text-[13px] leading-snug text-ink ${fade(on(1))}`}>
+            <p className={`mr-auto max-w-[85%] rounded-[16px_16px_16px_4px] border border-line bg-surface px-3.5 py-2.5 text-[13px] leading-snug text-ink ${fade(on(1))}`}>
               {v.agentMessage}
             </p>
             <p className={`ml-auto max-w-[85%] rounded-[16px_16px_4px_16px] bg-ink px-3.5 py-2.5 text-[13px] leading-snug text-white ${fade(on(2))}`}>
               {v.prompt}
             </p>
-            <div className={`rounded-input border border-line bg-bg p-3.5 ${fade(on(3))}`}>
+            <div className={`rounded-input border border-line bg-surface p-3.5 ${fade(on(3))}`}>
               <p className="text-[11px] font-medium text-ink-muted">{v.planLabel}</p>
               <p className="mt-1 font-mono text-[12px] text-ink">{v.plan}</p>
               <div className={`mt-3 ${fade(on(4))}`}>
@@ -67,14 +67,14 @@ function Phone() {
 
 export default function Ownership() {
   return (
-    <section id="ownership" aria-labelledby="ownership-title" className="scroll-mt-16 border-t border-line py-16 sm:py-20">
+    <section id="ownership" aria-labelledby="ownership-title" className="scroll-mt-16 py-20 lg:py-32">
       <div className="mx-auto grid max-w-[1200px] items-center gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:gap-16">
         <Reveal className="min-w-0">
-          <h2 id="ownership-title" className="text-[34px] font-semibold leading-[1.05] tracking-[-0.04em] text-ink [text-wrap:balance] sm:text-[48px]">
+          <h2 id="ownership-title" className="text-[38px] font-semibold leading-[1.1] tracking-[-0.02em] text-ink [text-wrap:balance] sm:text-[54px]">
             {ownership.title}
           </h2>
-          <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-ink-secondary [text-wrap:pretty] sm:text-xl">{ownership.text}</p>
-          <p className="mt-5 text-lg font-medium text-ink [text-wrap:pretty] sm:text-xl">{ownership.closing}</p>
+          <p className="mt-6 max-w-[52ch] text-[17px] leading-[1.6] text-ink-secondary [text-wrap:pretty] sm:text-[19px]">{ownership.text}</p>
+          <p className="mt-5 text-[17px] font-medium text-ink [text-wrap:pretty] sm:text-[19px]">{ownership.closing}</p>
         </Reveal>
         <ImagePanel className="min-w-0 px-5 py-10 sm:px-10 sm:py-12">
           <Phone />

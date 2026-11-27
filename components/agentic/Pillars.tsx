@@ -45,7 +45,7 @@ export default function Pillars() {
               </ul>
             </div>
             {/* Visual */}
-            <div className="min-w-0 rounded-panel bg-surface bg-[radial-gradient(theme(colors.line.strong)_1px,transparent_1px)] bg-[length:16px_16px] p-3 sm:p-8">
+            <div className="min-w-0 rounded-panel border border-line bg-surface shadow-card bg-[radial-gradient(theme(colors.line.strong)_1px,transparent_1px)] bg-[length:16px_16px] p-3 sm:p-8">
               <Visual name={p.visual} />
             </div>
           </Reveal>
