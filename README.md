@@ -1,6 +1,6 @@
-# [LOGGEDIN]: landing page
+# Probe Route: landing page
 
-Landing page for "[LOGGEDIN]: agentic trading infrastructure".
+Landing page for "Probe Route: agentic trading infrastructure".
 Built with Next.js (App Router), TypeScript, Tailwind CSS and Framer Motion. The page is
 prerendered as static HTML at build time, so it's fast and cheap to host on Vercel.
 
@@ -15,7 +15,7 @@ prerendered as static HTML at build time, so it's fast and cheap to host on Verc
 
 **All text lives in the content files:** [`content/site.ts`](content/site.ts) for the homepage, header and footer, [`content/agentic-trading.ts`](content/agentic-trading.ts) for the `/agentic-trading` page, and [`content/why-agentic-trading.ts`](content/why-agentic-trading.ts) for the `/why-agentic-trading` essay. You don't need to touch anything else.
 
-- **Company name:** change `SITE_NAME = "[LOGGEDIN]"` at the top. It updates the header, page title and share preview.
+- **Company name:** change `SITE_NAME = "Probe Route"` at the top. It updates the header, page title and share preview.
 - **Demo request email:** change `DEMO_EMAIL` near the top. The demo form opens the visitor's email app addressed to it.
 - **Headlines and buttons:** edit the `hero`, `header` and `footer` blocks.
 - **Hero:** `hero.title` is the headline. The large line under it is `hero.sublineStart` + rotating `hero.sublineVerbs` + `hero.sublineEnd`; screen readers and search engines read `hero.verbsReadable` ("trade, invest and hedge") in place of the rotating verb. `hero.floatingPrompts` are the faint prompts at the left and right edges (shown only on screens 1400px and wider, hidden with reduced motion).
@@ -81,7 +81,7 @@ components/
   solutions/InTheirWords.tsx  Prompt bubbles with "Plan approved ✓" chips
   solutions/NumberBand.tsx  Large counting number + explanation
   Volume.tsx        "One sentence, months of orders" cards with counting numbers
-  Flow.tsx          "How it works" diagram: your app → [LOGGEDIN] → your systems, with travelling dots
+  Flow.tsx          "How it works" diagram: your app → Probe Route → your systems, with travelling dots
   ImagePanel.tsx    Rounded frame with the soft sky gradient and grain (hero chat, diagram, ownership phone)
   FadeCard.tsx      Shared card shell: fade-up stagger on scroll (Volume)
   Security.tsx      Featured flow card + six security cards

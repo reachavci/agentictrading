@@ -46,7 +46,7 @@ function Rows({ rows, large = false }: { rows: FlowRow[]; large?: boolean }) {
 const box = "rounded-card bg-bg shadow-[0_1px_2px_rgba(11,18,32,0.05),0_16px_40px_-20px_rgba(11,18,32,0.22)]";
 const boxLabel = "font-mono text-xs font-medium uppercase tracking-[0.14em] text-ink-muted";
 
-/** "How it works": your app → [LOGGEDIN] → your systems, inside an ImagePanel. */
+/** "How it works": your app → Probe Route → your systems, inside an ImagePanel. */
 export default function Flow() {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { amount: 0.2 });
@@ -69,7 +69,7 @@ export default function Flow() {
 
             <Connector delay="" running={inView} />
 
-            {/* [LOGGEDIN] */}
+            {/* Probe Route */}
             <div className={`${box} border border-accent/40 p-6 shadow-[0_0_0_4px_rgba(37,99,235,0.08),0_24px_48px_-24px_rgba(37,99,235,0.35)] lg:py-7`}>
               <h3 className="flex items-center gap-2 text-[17px] font-semibold tracking-[-0.02em] text-ink">
                 <ShieldCheckIcon className="h-5 w-5 text-accent" />

@@ -100,7 +100,7 @@ export const solutionPages: SolutionPage[] = [
   },
 ];
 
-/** Page title: the H1 + " · [LOGGEDIN]". Description: the first sentence of the intro. */
+/** Page title: the H1 + " · Probe Route". Description: the first sentence of the intro. */
 export const pageSeo = (p: SolutionPage) => ({
   title: `${p.title} · ${SITE_NAME}`,
   description: p.intro[0].split(/(?<=\.)\s/)[0],

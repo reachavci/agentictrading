@@ -5,7 +5,7 @@
 
 // ── Company name ────────────────────────────────────────────────
 // Change this one line to rename the company everywhere on the site.
-export const SITE_NAME = "[LOGGEDIN]";
+export const SITE_NAME = "Probe Route";
 
 // ── Demo requests ───────────────────────────────────────────────
 // Where demo requests go. The form opens the visitor's email app addressed here.
@@ -172,7 +172,7 @@ export const volume = {
 };
 
 // ── How it works: architecture diagram (under the hero) ──────────
-// Three boxes left to right: your app → [LOGGEDIN] → your systems. Rows with a `status` show it as a chip
+// Three boxes left to right: your app → Probe Route → your systems. Rows with a `status` show it as a chip
 // ("approved" = green, "info" = grey).
 export const flow = {
   eyebrow: "How it works",
