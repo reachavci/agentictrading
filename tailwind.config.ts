@@ -1,52 +1,52 @@
 import type { Config } from "tailwindcss";
 
-// Design tokens (light theme). Blue is the brand accent; green/amber/red/grey are status colours only.
+// Design tokens (light theme). Deep green is the brand primary; amber/red/grey are status colours.
 // Use these names in components, e.g. `bg-surface`, `text-ink-muted`.
 const config: Config = {
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        bg: "#FFFFFF",
+        bg: "#F4F2EC", // page background (warm off-white)
         surface: {
-          DEFAULT: "#F6F7F9", // soft background: panels, cards
+          DEFAULT: "#FFFFFF", // cards
           raised: "#FFFFFF", // cards sitting on a panel
-          sunken: "#F6F7F9", // inputs, plan card
+          sunken: "#F8F6F1", // inputs and plan boxes inside white cards
         },
         line: {
-          DEFAULT: "#E3E7ED", // borders
-          strong: "#CDD4DE", // slightly stronger lines (connectors, dividers)
+          DEFAULT: "#E2DFD6", // borders
+          strong: "#CFCBBF", // slightly stronger lines (connectors, dividers)
         },
         ink: {
-          DEFAULT: "#0B1220", // primary text, dark buttons
-          secondary: "#5B6474", // body text
-          muted: "#5B6474", // labels, captions
+          DEFAULT: "#0E1A14", // primary text, dark buttons
+          secondary: "#5B635E", // body text
+          muted: "#5B635E", // labels, captions
         },
-        // Brand accent: buttons, links, eyebrows, rotating verb, active nav, focus rings.
+        // Brand primary (deep green): buttons, links, eyebrows, highlighted words, numbers, focus rings.
+        // (The token is still called "accent" so every component picks it up.)
         accent: {
-          DEFAULT: "#2563EB",
-          hover: "#1D4ED8",
-          soft: "#EEF2FF", // highlight backgrounds, subtle chips, secondary buttons
-          "soft-hover": "#E0E7FF",
+          DEFAULT: "#0F5132",
+          hover: "#0B3F27",
+          soft: "#DCE8E0", // tint: highlight backgrounds, subtle chips, secondary buttons
+          "soft-hover": "#CDDDD3",
         },
-        // Status colours: strictly for meaning. Green only appears here.
-        // Chip text for approved/blocked is one shade darker than the base hue for 4.5:1 contrast.
+        // Status badges. Active / Approved / Within limits use the brand tint.
         status: {
-          "active-bg": "#DCFCE7",
-          "active-fg": "#15803D",
-          "awaiting-bg": "#FEF3C7",
-          "awaiting-fg": "#B45309",
-          "paused-bg": "#F1F3F6",
-          "paused-fg": "#5B6474",
-          "blocked-bg": "#FEE2E2",
-          "blocked-fg": "#B91C1C",
-          live: "#16A34A", // non-text status marks: live dot, "Active" toggle
+          "active-bg": "#DCE8E0",
+          "active-fg": "#0F5132",
+          "awaiting-bg": "#FBEBC8",
+          "awaiting-fg": "#8A4B08",
+          "paused-bg": "#ECEAE4",
+          "paused-fg": "#5B635E",
+          "blocked-bg": "#F8DEDB",
+          "blocked-fg": "#A3261B",
+          live: "#1E7A4C", // non-text status marks: live dot, "Active" toggle
         },
-        // ImagePanel background: pale slate-blue sky fading to warm off-white
+        // ImagePanel background: tint at the top fading into the page colour
         panel: {
-          sky: "#DCE5F0",
-          mist: "#ECEFF3",
-          warm: "#F8F4EE",
+          sky: "#DCE8E0",
+          mist: "#E8ECE4",
+          warm: "#F4F2EC",
         },
       },
       borderRadius: {
@@ -61,12 +61,13 @@ const config: Config = {
         mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
       },
       boxShadow: {
-        product: "0 1px 2px rgba(11,18,32,0.04), 0 12px 32px -8px rgba(11,18,32,0.12), 0 40px 80px -24px rgba(11,18,32,0.10)",
+        product: "0 1px 2px rgba(14,26,20,0.04), 0 12px 32px -8px rgba(14,26,20,0.10), 0 40px 80px -24px rgba(14,26,20,0.08)",
+        card: "0 1px 2px rgba(14,26,20,0.04), 0 8px 24px -16px rgba(14,26,20,0.10)",
       },
       keyframes: {
         blink: { "0%, 49%": { opacity: "1" }, "50%, 100%": { opacity: "0" } },
         marquee: { from: { transform: "translateX(0)" }, to: { transform: "translateX(-50%)" } },
-        pulse: { "0%": { boxShadow: "0 0 0 0 rgba(22,163,74,0.45)" }, "70%, 100%": { boxShadow: "0 0 0 6px rgba(22,163,74,0)" } },
+        pulse: { "0%": { boxShadow: "0 0 0 0 rgba(30,122,76,0.45)" }, "70%, 100%": { boxShadow: "0 0 0 6px rgba(30,122,76,0)" } },
         // Dot travelling along a connector (flow diagram)
         "travel-x": { "0%": { left: "0%", opacity: "0" }, "12%, 88%": { opacity: "1" }, "100%": { left: "100%", opacity: "0" } },
         "travel-y": { "0%": { top: "0%", opacity: "0" }, "12%, 88%": { opacity: "1" }, "100%": { top: "100%", opacity: "0" } },
