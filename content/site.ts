@@ -55,7 +55,7 @@ export const hero = {
   // Faint prompts floating at the left and right edges of the hero (wide screens only)
   floatingPrompts: {
     left: ["Buy $200 of SOL", "Stop-loss on NVDA at -8%", "Every Friday: $100 BTC"],
-    right: ["Hedge if USD/TRY > 45", "Rebalance to 60/40", "Take profit on ETH at +30%"],
+    right: ["Hedge if EUR/USD < 1.05", "Rebalance to 60/40", "Take profit on ETH at +30%"],
   },
   chatLabel: "Agent",
   ctaLabel: "Request a demo",
@@ -123,10 +123,10 @@ export const chatExamples: ChatExample[] = [
     ],
   },
   {
-    prompt: "If USD/TRY passes 45, move 30% of my cash to USDT",
+    prompt: "If EUR/USD drops below 1.05, move 30% of my cash to USDT",
     plan: [
       { label: "Action", value: "Convert 30% of cash → USDT" },
-      { label: "Trigger", value: "USD/TRY above 45" },
+      { label: "Trigger", value: "EUR/USD below 1.05" },
       { label: "Limit", value: "Once per week" },
     ],
   },
@@ -151,7 +151,7 @@ export const chatExamples: ChatExample[] = [
 // ── Essay teaser (under the hero) ──────────────────────────────
 export const essayTeaser = {
   title: "Your users plan more trades than they place",
-  text: "They want to buy every month, sell if the price drops, or move into dollars if the lira slips. The plans get lost when it's time to act. Agents turn them into orders, and into steadier volume for your platform.",
+  text: "They want to buy every month, sell if the price drops, or move into dollars if their currency slips. The plans get lost when it's time to act. Agents turn them into orders, and into steadier volume for your platform.",
   linkLabel: "Read more", // arrow is added automatically
   linkHref: "/why-agentic-trading",
 };
@@ -320,7 +320,7 @@ export const ownership = {
   // Phone visual (decorative)
   visual: {
     appLabel: "Your app",
-    agentMessage: "Hi Ayşe, your salary arrived today.", // first message in the thread (from the agent)
+    agentMessage: "Hi Maya, your salary arrived today.", // first message in the thread (from the agent)
     prompt: "Put $300 into my three ETFs every payday",
     planLabel: "Plan",
     plan: "Buy 3 ETFs · $300 · every payday",

@@ -17,7 +17,7 @@ export type Block = { type: "p"; text: string } | { type: "list"; items: string[
 export const body: Block[] = [
   {
     type: "p",
-    text: "They want to buy every month, sell if the price drops, or move into dollars if the lira slips. The plans are there. They get lost when it's time to act.",
+    text: "They want to buy every month, sell if the price drops, or move into dollars if their currency slips. The plans are there. They get lost when it's time to act.",
   },
   {
     type: "p",
@@ -25,7 +25,7 @@ export const body: Block[] = [
   },
   {
     type: "p",
-    text: "Agents remove that friction. Day traders, long-term investors and people protecting their savings say what they want once, in a short message like \"buy $200 of Nvidia every Friday,\" \"sell half if Tesla drops 10%,\" or \"move some cash into dollars if the lira slips.\" The agent sets it up, watches the market and places the orders, whether or not they open the app.",
+    text: "Agents remove that friction. Day traders, long-term investors and people protecting their savings say what they want once, in a short message like \"buy $200 of Nvidia every Friday,\" \"sell half if Tesla drops 10%,\" or \"move some cash into dollars if my currency slips.\" The agent sets it up, watches the market and places the orders, whether or not they open the app.",
   },
   { type: "p", text: "They set it once. Your platform takes it from there." },
   {
