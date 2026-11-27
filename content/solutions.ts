@@ -32,7 +32,7 @@ export const solutionPages: SolutionPage[] = [
   {
     slug: "brokers",
     eyebrow: "Brokers",
-    title: "Your users already know what they want to buy.",
+    title: "Your users already know what they want to buy",
     intro: [
       "Most people invest with a few simple rules in mind. Buy more when the market dips. Reinvest the dividends. Take some profit when a stock has a great run.",
       "Following those rules takes time. Users have to notice the moment, open the app and place the order. Most of the time, they don't.",
@@ -56,7 +56,7 @@ export const solutionPages: SolutionPage[] = [
   {
     slug: "crypto-exchanges",
     eyebrow: "Crypto exchanges",
-    title: "Crypto never closes. Your users have to sleep.",
+    title: "Crypto never closes. Your users have to sleep",
     intro: [
       "Prices move most when people aren't looking. A 6% drop at 3 a.m. A spike on a Sunday afternoon. By the time users check, the moment is gone.",
     ],
@@ -79,7 +79,7 @@ export const solutionPages: SolutionPage[] = [
   {
     slug: "fintechs-and-banks",
     eyebrow: "Fintechs and banks",
-    title: "Your users want more than a balance screen.",
+    title: "Your users want more than a balance screen",
     intro: [
       "People open their banking app to see where their money went. Then they close it. Most of them mean to save more. Few actually do.",
     ],

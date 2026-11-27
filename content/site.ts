@@ -150,7 +150,7 @@ export const chatExamples: ChatExample[] = [
 
 // ── Essay teaser (under the hero) ──────────────────────────────
 export const essayTeaser = {
-  title: "Your users plan more trades than they place.",
+  title: "Your users plan more trades than they place",
   text: "They mean to buy every month and forget. They plan to sell if a price drops and miss the moment. Agents turn that intent into orders, and into steadier volume for your platform.",
   linkLabel: "Read more", // arrow is added automatically
   linkHref: "/why-agentic-trading",
@@ -294,21 +294,21 @@ export const solutions = {
   items: [
     {
       label: "Brokers",
-      headline: "Your users already know what they want to buy.",
+      headline: "Your users already know what they want to buy",
       number: { value: 40, label: "orders a year from one dividend plan" },
       text: "Stocks and ETFs by chat and voice, under your brand.",
       href: "/solutions/brokers",
     },
     {
       label: "Crypto exchanges",
-      headline: "Crypto never closes. Your users have to sleep.",
+      headline: "Crypto never closes. Your users have to sleep",
       number: { value: 30, suffix: "+", label: "orders a month from one rule" },
       text: "Agents watch the market day and night, within each user's limits.",
       href: "/solutions/crypto-exchanges",
     },
     {
       label: "Fintechs and banks",
-      headline: "Your users want more than a balance screen.",
+      headline: "Your users want more than a balance screen",
       number: { value: 700, label: "small investments a year from round-ups" },
       text: "Saving and investing that happen inside your app.",
       href: "/solutions/fintechs-and-banks",

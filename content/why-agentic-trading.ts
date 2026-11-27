@@ -10,7 +10,7 @@ export const seo = {
 };
 
 export const backLabel = "Back to home"; // arrow is added automatically
-export const title = "Your users plan more trades than they place.";
+export const title = "Your users plan more trades than they place";
 
 export type Block = { type: "p"; text: string } | { type: "list"; items: string[] };
 
